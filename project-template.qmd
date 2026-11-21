@@ -1,7 +1,7 @@
 ---
 title: "Project Title"
 subtitle: "Project subtitle (if applicable)"
-author: "Your names | Group #X"
+author: "Claire Lin, Eric Song, Layla Tait, & Mana Gholizadeh | Group 115-B"
 date: today
 format:
   beamer:
@@ -62,7 +62,7 @@ out.width = "80%"
 
 - \[Any transformations, new variables created\]
 
-## Question #1: \[Name - Question Statement\]
+## Question #1: \[Claire Lin - Question Statement\]
 
 \[Clear statement of the research question\]
 
@@ -70,16 +70,27 @@ out.width = "80%"
 
 **Variables used:**
 
-- \[List variables\]
+- median_household_income
+
+- toronto_region
+
+- pct_highrise
+
+- neighborhood_area_km2
 
 **New variables/groups defined:**
 
-- \[Any created variables\]
+- income_group
+  - creates a new variable based on ranges of incomes according to the following scheme:
+- pct_bachelors_or_higher
+  - creates a new variable based on total percent of individuals who have above a bachelor's degree
 
 ## Q1: Visualization
 
 ```{r q1-plot}
 #Your plot code here 
+
+
 iris |>
   ggplot(aes(x=Species, y=Sepal.Length)) +
   geom_boxplot() +
