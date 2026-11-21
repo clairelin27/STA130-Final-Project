@@ -43,13 +43,13 @@ out.width = "80%"
 
 ## Introduction
 
-**Overall Theme:** \[State your unifying theme\]
+**Overall Theme:** How do socioeconomic differences relate to the availability and variety of dining options and leisure activities across Toronto's neighborhoods?
 
-**Research Goal:** \[What are you investigating?\]
+**Research Goal:** To see whether wealthier areas have more places to eat, relax, and spaces to spend time than lower income areas.
 
-**Target Population:** \[Who/what is being studied?\]
+**Target Population:** Toronto's 158 neighborhoods. \[expand\]
 
-**Audience:** \[Who is this for?\]
+**Audience:** The City of Toronto's City Planning groups and residents of Toronto.
 
 ## Data Summary
 
