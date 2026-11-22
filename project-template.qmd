@@ -105,17 +105,6 @@ data <- read_csv(file) |> mutate(
   population_density = population / neighbourhood_area_km2
 )
 
-data |>
-  group_by(income_group) |>
-  summarise(
-    n = n(),
-    min_income = min(median_household_income, na.rm = TRUE),
-    max_income = max(median_household_income, na.rm = TRUE),
-    median_density = median(eating_establishments_per_km2, 
-                            na.rm = TRUE),
-    mean_density = mean(eating_establishments_per_km2, 
-                        na.rm = TRUE)
-  )
 #Your plot code here 
 data |> mutate(
   income_group = factor(income_group, 
@@ -164,7 +153,7 @@ data |> ggplot(aes(x = median_household_income,
 
 ## Q1: Visualization 3
 
-```{r q1-plot2}
+```{r q1-plot3}
 #Your plot code here
 plot1 <- data |> ggplot(aes(x = pct_highrise, y = eating_establishments_per_km2)) +
   geom_point(alpha = 0.5) + 
@@ -210,7 +199,9 @@ data |> group_by(income_group) |>
   kable(caption = "Eating Establishment Density by Income Group")
 ```
 
-Insights for Q1
+## Insights for Q1
+
+- 
 
 ## Question #2: \[Name - Question Statement\]
 
