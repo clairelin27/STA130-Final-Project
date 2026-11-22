@@ -225,17 +225,33 @@ data |> group_by(income_group) |>
 
 ## Q2: Visualization
 
-# Parks by low-income group
+# Variety by low-income group - eating density
+toronto |>
+  ggplot(aes(x = low_income_group, y = eating_establishments_per_km2)) +
+  geom_boxplot() +
+  labs(x = "Low-income group", y = "Eating establishments per km2")
 
-toronto \|\> ggplot(aes(x = low_income_group, y = pct_parkland)) + geom_boxplot() + labs(x = "Low-income group", y = "Parkland (%)")
-
-# Eating places by low-income group, for comparison
-
-toronto \|\> ggplot(aes(x = low_income_group, y = eating_establishments_per_km2)) + geom_boxplot() + labs(x = "Low-income group", y = "Eating establishments per km2")
-
+#Takeout share by low-income group
+toronto |>
+  ggplot(aes(x = low_income_group, y = takeout_share_pct)) +
+  geom_boxplot() +
+  labs(x = "Low-income group", y = "Takeout share (%)")
 ## Q2: Summary Table
 
-toronto \|\> group_by(low_income_group) \|\> summarise( Count = n(), `Median low_income_pct` = round(median(low_income_pct), 1), `Median num_parks` = round(median(num_parks), 1), `Median parkland (%)` = round(median(pct_parkland), 1), `Median eating per km2` = round(median(eating_establishments_per_km2), 1) ) \|\> kable(caption = "Parks and food by low-income group")
+```r
+```{r q2-table}
+#Summary by low_income_group
+toronto |>
+  group_by(low_income_group) |>
+  summarise(
+    Count = n(),
+    `Median low_income_pct` = round(median(low_income_pct), 1),
+    `Median eating per km2` = round(median(eating_establishments_per_km2), 1),
+    `Median takeout per km2` = round(median(takeout_food_per_km2), 1),
+    `Median takeout share (%)` = round(median(takeout_share_pct, na.rm = TRUE), 1),
+    `Median sidewalk cafes` = round(median(num_sidewalk_cafes), 1)
+  ) |>
+  kable(caption = "Food variety by low-income group")
 
 ## Question #3: \[Name - Question Statement\]
 
