@@ -65,7 +65,15 @@ file = "toronto_neighbourhoods_STA130.csv"
 
 ## Question #1: \[How does median household income relate to the density of eating and drinking establishments (per $km^2$ ) across Toronto's 158 neighbourhoods? - Claire Lin\]
 
-\[explanation of Research Question\]
+How does median household income relate to the density of eating and drinking establishments (per $km^2$) across Toronto's 158 neighbourhoods?
+
+Understandings these variables may help the residents and city of Toronto:
+
+- :
+
+- **:**
+
+- **:**
 
 ## Q1: Variables & Approach
 
@@ -152,6 +160,39 @@ data |> ggplot(aes(x = median_household_income,
   labs(x = "Median Household Income",
        y = "Eating Establishments per km^2",
        colour = "Region")
+```
+
+## Q1: Visualization 3
+
+```{r q1-plot2}
+#Your plot code here
+plot1 <- data |> ggplot(aes(x = pct_highrise, y = eating_establishments_per_km2)) +
+  geom_point(alpha = 0.5) + 
+  scale_y_log10() + 
+    labs(x = "High-Rise Housing (%)",
+         y = "log(Establishments per km^2)")
+  
+plot2 <- data |> ggplot(aes(x = population_density,
+                            y = eating_establishments_per_km2)) +
+  geom_point(alpha = 0.5) + 
+  scale_x_log10() +
+  scale_y_log10() + 
+  labs(x = "log(Population per km^2)")
+
+plot1_nolog <- data |> ggplot(aes(x = pct_highrise, y = eating_establishments_per_km2)) +
+  geom_point(alpha = 0.5) + 
+  labs(x = "High-Rise Housing (%)",
+       y = "Establishments per km^2")
+
+plot2_nolog <- data |> ggplot(aes(x = population_density,
+                            y = eating_establishments_per_km2)) +
+  geom_point(alpha = 0.5) + 
+  labs(x = "Population per km^2")
+
+plot_grid(plot1, plot2)
+plot_grid(plot1_nolog, plot2_nolog)
+
+            
 ```
 
 ## Q1: Summary Table
