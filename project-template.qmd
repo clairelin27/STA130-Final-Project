@@ -1,5 +1,5 @@
 ---
-title: "The Effects of Wealth on Entertainment Options"
+title: "The Disparity of Wealth on Entertainment Options in Toronto"
 subtitle: "Project subtitle (if applicable)"
 author: "Claire Lin, Eric Song, Layla Tait, Mana Gholizadeh | Group #0115-B"
 date: today
@@ -38,6 +38,7 @@ out.width = "80%"
 
 ```{r load-data, echo=FALSE}
 ### Read in data
+file = "toronto_neighbourhoods_STA130.csv"
 
 ```
 
@@ -79,17 +80,16 @@ out.width = "80%"
 **New variables/groups defined:**
 
 - Income Group: creates a new variable based on quartiles of median household income
-  - Q1: \\\$57,200-\\\$76,500
-  - Q2: \\\$76,500-\\\$85,000
-  - Q3: \\\$85,000-\\\$95,000
-  - Q4: \\\$96,000-\\\$222,000
-- Percent of Bachelor's or Higher: creates a new variable based on total percent of individuals who have above a bachelor's degree
-- Population Density: used as context for density of population in Toronto neighborhoods; calculated by taking (population/neighborhood_km_2)
+  - Q1: \$57,200-\$76,500
+  - Q2: \$76,500-\$85,000
+  - Q3: \$85,000-\$95,000
+  - Q4: \$96,000-\$222,000
+- Percent of Bachelor's Degree or Higher: creates a new variable based on total percent of individuals who have a bachelor's degree or higher
+- Population Density: used as context for density of population in Toronto neighborhoods
 
-## Q1: Visualization 1 -
+## Q1: Visualization 1
 
-```{r q1-plot}
-file = "toronto_neighbourhoods_STA130.csv"
+```{r q1-plot1}
 data <- read_csv(file) |> mutate(
   income_group = ntile(median_household_income, 4),
   pct_bachelors_or_higher = pct_bachelors_only_25_64 + 
@@ -109,40 +109,64 @@ data |>
                         na.rm = TRUE)
   )
 #Your plot code here 
+data |> mutate(
+  income_group = factor(income_group, 
+      labels = c('Q1 (lowest)', 'Q2', 'Q3', 'Q4 (highest)'))) |>
+  ggplot(aes(x = income_group, 
+             y= eating_establishments_per_km2)) + 
+        geom_boxplot(alpha = 0.5) + scale_y_log10() +
+  labs(title = "Eating Establishments by Household Income",
+       x = "Median Household Income Group", 
+       y = "log(Eating Establishments per km^2)") + theme(plot.title = element_text(hjust = 0.5))
 
-
-iris |>
-  ggplot(aes(x=Species, y=Sepal.Length)) +
-  geom_boxplot() +
-  ylab("Sepal Length")
+data |> mutate(
+  income_group = factor(income_group, 
+                        labels = c('Q1 (lowest)', 'Q2', 'Q3', 'Q4 (highest)'))) |>
+  ggplot(aes(x = income_group, 
+             y= eating_establishments_per_km2)) + 
+  geom_boxplot(alpha = 0.5) +
+  labs(title = "Eating Establishments by Household Income",
+       x = "Median Household Income Group", 
+       y = "Eating Establishments per km^2") + theme(plot.title = element_text(hjust = 0.5))
 ```
 
-## Q1: Visualization 2 -
+## Q1: Visualization 2
 
-```{r q1-plot}
+```{r q1-plot2}
 #Your plot code here 
+data |> ggplot(aes(x = median_household_income, 
+                   y = eating_establishments_per_km2,
+                   colour = toronto_region)) +
+  geom_point(alpha = 0.5) + 
+  scale_y_log10() +
+  scale_x_continuous(labels = scales::label_dollar()) +
+  labs(x = "Median Household Income",
+       y = "log(Eating Establishments per km^2)",
+       colour = "Region")
 
-
-iris |>
-  ggplot(aes(x=Species, y=Sepal.Length)) +
-  geom_boxplot() +
-  ylab("Sepal Length")
+data |> ggplot(aes(x = median_household_income, 
+                   y = eating_establishments_per_km2,
+                   colour = toronto_region)) +
+  geom_point(alpha = 0.5) + 
+  scale_x_continuous(labels = scales::label_dollar()) +
+  labs(x = "Median Household Income",
+       y = "Eating Establishments per km^2",
+       colour = "Region")
 ```
 
 ## Q1: Summary Table
 
 ```{r q1-table}
 #Your summary table here
-
-# Here is an example of a nicely formatted table, using the kable function
-iris |>
-  group_by(Species) |>
+data |> group_by(income_group) |> 
   summarise(
-    Count = n(),
-    `Avg Sepal Length` = round(mean(Sepal.Length), 1),
-    `Avg Petal Length` = round(mean(Petal.Length), 1)
+    Neihgbourhoods = n(),
+    'Min Income' = min(median_household_income),
+    'Max Income' = max(median_household_income),
+    'Median Density' = round(median(eating_establishments_per_km2), 1),
+    'Mean Density' = round(mean(eating_establishments_per_km2), 1)
   ) |>
-  kable(caption = "Comparison of Iris Species")
+  kable(caption = "Eating Establishment Density by Income Group")
 ```
 
 Insights for Q1
