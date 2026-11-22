@@ -1,7 +1,7 @@
 ---
-title: "Project Title"
+title: "The Effects of Wealth on Entertainment Options"
 subtitle: "Project subtitle (if applicable)"
-author: "Claire Lin, Eric Song, Layla Tait, & Mana Gholizadeh | Group 115-B"
+author: "Claire Lin, Eric Song, Layla Tait, Mana Gholizadeh | Group #0115-B"
 date: today
 format:
   beamer:
@@ -62,30 +62,62 @@ out.width = "80%"
 
 - \[Any transformations, new variables created\]
 
-## Question #1: \[Claire Lin - Question Statement\]
+## Question #1: \[How does median household income relate to the density of eating and drinking establishments (per $km^2$ ) across Toronto's 158 neighborhoods? - Claire Lin\]
 
-\[Clear statement of the research question\]
+\[explanation of Research Question\]
 
 ## Q1: Variables & Approach
 
 **Variables used:**
 
-- median_household_income
+- Outcome Variable: Density of Licensed Eating and Drinking Establishments (per $km^2$)
 
-- toronto_region
+- Explanatory Variables: Median Household Income and Percentage of Adults with a Bachelor's Degree or Higher
 
-- pct_highrise
-
-- neighborhood_area_km2
+- Context Variables: Toronto Region, Population Density, High-Rise Housing Percentage
 
 **New variables/groups defined:**
 
-- income_group
-  - creates a new variable based on ranges of incomes according to the following scheme:
-- pct_bachelors_or_higher
-  - creates a new variable based on total percent of individuals who have above a bachelor's degree
+- Income Group: creates a new variable based on quartiles of median household income
+  - Q1: \\\$57,200-\\\$76,500
+  - Q2: \\\$76,500-\\\$85,000
+  - Q3: \\\$85,000-\\\$95,000
+  - Q4: \\\$96,000-\\\$222,000
+- Percent of Bachelor's or Higher: creates a new variable based on total percent of individuals who have above a bachelor's degree
+- Population Density: used as context for density of population in Toronto neighborhoods; calculated by taking (population/neighborhood_km_2)
 
-## Q1: Visualization
+## Q1: Visualization 1 -
+
+```{r q1-plot}
+file = "toronto_neighbourhoods_STA130.csv"
+data <- read_csv(file) |> mutate(
+  income_group = ntile(median_household_income, 4),
+  pct_bachelors_or_higher = pct_bachelors_only_25_64 + 
+    pct_masters_25_64 + pct_doctorate_25_64,
+  population_density = population / neighbourhood_area_km2
+)
+
+data |>
+  group_by(income_group) |>
+  summarise(
+    n = n(),
+    min_income = min(median_household_income, na.rm = TRUE),
+    max_income = max(median_household_income, na.rm = TRUE),
+    median_density = median(eating_establishments_per_km2, 
+                            na.rm = TRUE),
+    mean_density = mean(eating_establishments_per_km2, 
+                        na.rm = TRUE)
+  )
+#Your plot code here 
+
+
+iris |>
+  ggplot(aes(x=Species, y=Sepal.Length)) +
+  geom_boxplot() +
+  ylab("Sepal Length")
+```
+
+## Q1: Visualization 2 -
 
 ```{r q1-plot}
 #Your plot code here 
