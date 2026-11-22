@@ -44,11 +44,11 @@ file = "toronto_neighbourhoods_STA130.csv"
 
 ## Introduction
 
-**Overall Theme:** How do socioeconomic differences relate to the availability and variety of dining options and leisure activities across Toronto's neighborhoods?
+**Overall Theme:** How do socioeconomic differences relate to the availability and variety of dining options and leisure activities across Toronto's neighbourhoods?
 
 **Research Goal:** To see whether wealthier areas have more places to eat, relax, and spaces to spend time than lower income areas.
 
-**Target Population:** Toronto's 158 neighborhoods. \[expand\]
+**Target Population:** Toronto's 158 neighbourhoods. \[expand\]
 
 **Audience:** The City of Toronto's City Planning groups and residents of Toronto.
 
@@ -63,7 +63,7 @@ file = "toronto_neighbourhoods_STA130.csv"
 
 - \[Any transformations, new variables created\]
 
-## Question #1: \[How does median household income relate to the density of eating and drinking establishments (per $km^2$ ) across Toronto's 158 neighborhoods? - Claire Lin\]
+## Question #1: \[How does median household income relate to the density of eating and drinking establishments (per $km^2$ ) across Toronto's 158 neighbourhoods? - Claire Lin\]
 
 \[explanation of Research Question\]
 
@@ -85,7 +85,7 @@ file = "toronto_neighbourhoods_STA130.csv"
   - Q3: \$85,000-\$95,000
   - Q4: \$96,000-\$222,000
 - Percent of Bachelor's Degree or Higher: creates a new variable based on total percent of individuals who have a bachelor's degree or higher
-- Population Density: used as context for density of population in Toronto neighborhoods
+- Population Density: used as context for density of population in Toronto neighbourhoods
 
 ## Q1: Visualization 1
 
