@@ -1,6 +1,5 @@
 ---
 title: "The Disparity of Wealth on Entertainment Options in Toronto"
-subtitle: "Project subtitle (if applicable)"
 author: "Claire Lin, Eric Song, Layla Tait, Mana Gholizadeh | Group #0115-B"
 date: today
 format:
@@ -268,6 +267,8 @@ toronto |>
   kable(caption = "Food variety by low-income group")
 ```
 
+## Insights for Q2
+
 ## Question #3: \[Layla - How do Toronto parks and food establishments around them differ between lower-income and higher-income neighborhoods?\]
 
 Understandings these variables may help the residents and city of Toronto:
@@ -511,6 +512,8 @@ summary_data |>
   )
 ```
 
+## Insights for Q3
+
 ## Question #4: Mana Gholizadeh - How does median household income relate to the number of licensed entertainment venues across Toronto's 158 neighbourhoods?
 
 - Comparing venue counts across Toronto's 158 neighbourhoods helps the city see whether higher-income neighbourhoods tend to have more local entertainment options. This addresses the leisure side of our group's theme.
@@ -589,9 +592,9 @@ q4_summary |>
 ```
 
 - The median was one venue in both income groups. On average, the lower half had 2.15 venues per neighbourhood and the upper half had 2.24.
-- The upper-income half had more neighbourhoods with zero venues (36 versus 28), but its maximum was also much larger (27 versus 13). Its slightly higher average therefore tells us little about whether a typical neighbourhood has more entertainment options. \## Overall Limitations
+- The upper-income half had more neighbourhoods with zero venues (36 versus 28), but its maximum was also much larger (27 versus 13). Its slightly higher average therefore tells us little about whether a typical neighbourhood has more entertainment options.
 
-It is optional to include this as a stand-alone section at the end, you could also choose to discuss this at the end of each research question
+## Insights for Q4
 
 **Data Limitations:**
 
