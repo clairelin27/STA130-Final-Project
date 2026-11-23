@@ -268,13 +268,248 @@ toronto |>
   kable(caption = "Food variety by low-income group")
 ```
 
-## Question #3: \[Name - Question Statement\]
+## Question #3: \[Layla - How do Toronto parks and food establishments around them differ between lower-income and higher-income neighborhoods?\]
+
+Understandings these variables may help the residents and city of Toronto:
+
+- Equitable access to green spaces and recreations: shows whether lower-income neighbourhoods have comparable parkland (pct_parkland), total park area (park_area_km2), park counts (num_parks) and free/public amentities compared to higher-income neighbourhoods
+
+- Food environment and park proximity: helps identify whether food establishments near parks differ across income tiers (for example, access to everyday dining/food options versus higher-cost or sit-down establishments around neighbourhood parks).
+
+- urban planning and resources allocation: guides the city of toronto in prioritizing park maintenance, new recreational facilities, and community investments un underserved neighbourhoods
 
 ## Q3: Variables & Approach
 
-## Q3: Visualization
+**Variables used:**
+
+Outcome varibles:
+
+- Parks and Recreation: num_parks, park_area_km2, pct_parkland, num_tennis_courts, has_tennis_courts, num_playgrounds, num_pickleball_courts, num_sport_fields, num_ball_diamonds, num_splash_pads, num_basketball_courts, num_community_gardens
+
+- Food establishments: num_eating_establishment, eating_establishments_per_km2, num_takeout_food, takeout_food_per_km2, num_sidewalk_cafes, has_sidewalk_cafes
+
+- Household: median_household_income, low_income_pct
+
+**New Variables/groups defined:**
+
+- Income group: this creates a categorical varible from median_household_income to compare lower-income versus higher-income neighborhoods.
+
+- Park summary: measures such as total recreation/court amenities per neighborhood or per km\^2
+
+## Q3: Visualization 1 (parkland percentage by income groups)
+
+```{r}
+library(tidyverse)
+
+data <- data |>
+  mutate(
+    income_group = ntile(median_household_income, 4),
+    income_label = factor(
+      income_group,
+      levels = 1:4,
+      labels = c("Q1 (lowest)", "Q2", "Q3", "Q4 (highest)")
+    )
+  )
+
+ggplot(data, aes(x = income_label, y = pct_parkland)) +
+  geom_boxplot(alpha = 0.5) +
+  labs(
+    title = "Parkland Share by Household Income Group",
+    x = "Median Household Income Group",
+    y = "Parkland (% of Neighbourhood Area)"
+  ) +
+  theme(plot.title = element_text(hjust = 0.5))
+```
+
+## Q3: Visualization 2
+
+```{r}
+p_eat_log <- ggplot(data, aes(x = income_label, y = eating_establishments_per_km2)) + # eating/drinking density by income group[cite: 11, 17]
+  geom_boxplot(alpha = 0.5) +
+  scale_y_log10() +
+  labs(
+    title = "Eating Establishments by Income (log scale)",
+    x = "Median Household Income Group",
+    y = "log(Eating Establishments per km^2)"
+  ) +
+  theme(plot.title = element_text(hjust = 0.5))
+
+p_take_log <- ggplot(data, aes(x = income_label, y = takeout_food_per_km2)) + # take-out/retail food density by income group[cite: 11, 17]
+  geom_boxplot(alpha = 0.5) +
+  scale_y_log10() +
+  labs(
+    title = "Take-Out Food by Income (log scale)",
+    x = "Median Household Income Group",
+    y = "log(Take-Out Food per km^2)"
+  ) +
+  theme(plot.title = element_text(hjust = 0.5))
+
+plot_grid(p_eat_log, p_take_log)
+```
+
+## Q3: Visualization 2
+
+```{r}
+library(tidyverse)
+library(cowplot)
+
+data <- data |>
+  mutate(
+    income_group = ntile(median_household_income, 4),
+    income_label = factor(
+      income_group,
+      levels = 1:4,
+      labels = c("Q1 (lowest)", "Q2", "Q3", "Q4 (highest)")
+    )
+  )
+
+p_eat_log <- ggplot(data, aes(x = income_label, y = eating_establishments_per_km2)) +
+  geom_boxplot(alpha = 0.5) +
+  scale_y_log10() +
+  labs(
+    title = "Eating Establishments by Income",
+    x = "Median Household Income Group",
+    y = "log(Eating Establishments per km^2)"
+  ) +
+  theme(plot.title = element_text(hjust = 0.5))
+
+p_take_log <- ggplot(data, aes(x = income_label, y = takeout_food_per_km2)) +
+  geom_boxplot(alpha = 0.5) +
+  scale_y_log10() +
+  labs(
+    title = "Take-Out Food by Income",
+    x = "Median Household Income Group",
+    y = "log(Take-Out Food per km^2)"
+  ) +
+  theme(plot.title = element_text(hjust = 0.5))
+
+plot_grid(p_eat_log, p_take_log)
+```
+
+## Q3: Visualization 3
+
+```{r}
+#| fig-height: 8
+#| fig-width: 8
+
+library(tidyverse)
+library(scales)
+library(cowplot)
+
+plot_data <- data |>
+  filter(
+    !is.na(median_household_income),
+    !is.na(pct_parkland),
+    !is.na(eating_establishments_per_km2),
+    !is.na(toronto_region)
+  )
+
+shared_theme <- theme_minimal(base_size = 11) +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold", size = 12, margin = margin(b = 10)),
+    axis.title.x = element_text(margin = margin(t = 10)),
+    axis.title.y = element_text(margin = margin(r = 10)),
+    axis.text = element_text(size = 9.5),
+    panel.grid.minor = element_blank(),
+    plot.margin = margin(t = 14, r = 18, b = 14, l = 14),
+    legend.position = "bottom",
+    legend.text = element_text(size = 9),
+    legend.title = element_text(size = 9.5, face = "bold")
+  )
+
+p_inc_park <- ggplot(plot_data, aes(
+  x = median_household_income,
+  y = pct_parkland,
+  colour = toronto_region
+)) +
+  geom_point(alpha = 0.65, size = 2.4) +
+  scale_x_continuous(
+    breaks = seq(40000, 240000, by = 20000),
+    labels = label_dollar(scale = 0.001, suffix = "k")
+  ) +
+  scale_y_continuous(n.breaks = 7) +
+  guides(colour = guide_legend(nrow = 2, byrow = TRUE)) +
+  labs(
+    title = "Median Household Income vs. Parkland Share",
+    x = "Median Household Income",
+    y = "Parkland (%)",
+    colour = "Region"
+  ) +
+  shared_theme
+
+p_inc_food <- ggplot(plot_data, aes(
+  x = median_household_income,
+  y = eating_establishments_per_km2 + 0.1,
+  colour = toronto_region
+)) +
+  geom_point(alpha = 0.65, size = 2.4) +
+  scale_x_continuous(
+    breaks = seq(40000, 240000, by = 20000),
+    labels = label_dollar(scale = 0.001, suffix = "k")
+  ) +
+  scale_y_log10(
+    breaks = c(0.1, 1, 10, 100, 1000),
+    labels = c("0.1", "1", "10", "100", "1000")
+  ) +
+  guides(colour = guide_legend(nrow = 2, byrow = TRUE)) +
+  labs(
+    title = "Median Household Income vs. Eating Establishment Density",
+    x = "Median Household Income",
+    y = "Eating / km^2 (+0.1, log10)",
+    colour = "Region"
+  ) +
+  shared_theme
+
+legend_bottom <- cowplot::get_legend(p_inc_park)
+
+plots_stacked <- cowplot::plot_grid(
+  p_inc_park + theme(legend.position = "none"),
+  p_inc_food + theme(legend.position = "none"),
+  ncol = 1,
+  align = "v",
+  rel_heights = c(1, 1)
+)
+
+cowplot::plot_grid(
+  plots_stacked,
+  legend_bottom,
+  ncol = 1,
+  rel_heights = c(1, 0.14)
+)
+```
 
 ## Q3: Summary Table
+
+```{r}
+library(tidyverse)
+library(knitr)
+
+summary_data <- data |>
+  filter(!is.na(median_household_income)) |>
+  mutate(
+    income_group = ntile(median_household_income, 4),
+    income_label = factor(
+      income_group,
+      levels = 1:4,
+      labels = c("Q1 (lowest)", "Q2", "Q3", "Q4 (highest)")
+    )
+  )
+
+summary_data |>
+  group_by(income_label) |>
+  summarise(
+    Neighbourhoods = n(),
+    `Min Income` = min(median_household_income, na.rm = TRUE),
+    `Max Income` = max(median_household_income, na.rm = TRUE),
+    `Median % Parkland` = round(median(pct_parkland, na.rm = TRUE), 1),
+    `Median Park Area (km^2)` = round(median(park_area_km2, na.rm = TRUE), 2),
+    `Median Eating / km^2` = round(median(eating_establishments_per_km2, na.rm = TRUE), 1),
+    `Median Takeout / km^2` = round(median(takeout_food_per_km2, na.rm = TRUE), 1)
+  ) |>
+  kable(
+    caption = "Summary of Household Income, Parkland, and Food Establishment Density Across Toronto Income Quartiles"
+  )
+```
 
 ## Question #4: \[Name - Question Statement\] (if applicable)
 
