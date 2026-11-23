@@ -38,7 +38,12 @@ out.width = "80%"
 ```{r load-data, echo=FALSE}
 ### Read in data
 file = "toronto_neighbourhoods_STA130.csv"
-
+data <- read_csv(file) |> mutate(
+  income_group = ntile(median_household_income, 4),
+  pct_bachelors_or_higher = pct_bachelors_only_25_64 + 
+    pct_masters_25_64 + pct_doctorate_25_64,
+  population_density = population / neighbourhood_area_km2
+)
 ```
 
 ## Introduction
@@ -97,13 +102,6 @@ Understandings these variables may help the residents and city of Toronto:
 ## Q1: Visualization 1
 
 ```{r q1-plot1}
-data <- read_csv(file) |> mutate(
-  income_group = ntile(median_household_income, 4),
-  pct_bachelors_or_higher = pct_bachelors_only_25_64 + 
-    pct_masters_25_64 + pct_doctorate_25_64,
-  population_density = population / neighbourhood_area_km2
-)
-
 #Your plot code here 
 data |> mutate(
   income_group = factor(income_group, 
@@ -111,16 +109,6 @@ data |> mutate(
   ggplot(aes(x = income_group, 
              y= eating_establishments_per_km2)) + 
         geom_boxplot(alpha = 0.5) + scale_y_log10() +
-  labs(title = "Eating Establishments by Household Income",
-       x = "Median Household Income Group", 
-       y = "log(Eating Establishments per km^2)") + theme(plot.title = element_text(hjust = 0.5))
-
-data |> mutate(
-  income_group = factor(income_group, 
-                        labels = c('Q1 (lowest)', 'Q2', 'Q3', 'Q4 (highest)'))) |>
-  ggplot(aes(x = income_group, 
-             y= eating_establishments_per_km2)) + 
-  geom_boxplot(alpha = 0.5) +
   labs(title = "Eating Establishments by Household Income",
        x = "Median Household Income Group", 
        y = "Eating Establishments per km^2") + theme(plot.title = element_text(hjust = 0.5))
@@ -137,15 +125,6 @@ data |> ggplot(aes(x = median_household_income,
   scale_y_log10() +
   scale_x_continuous(labels = scales::label_dollar()) +
   labs(x = "Median Household Income",
-       y = "log(Eating Establishments per km^2)",
-       colour = "Region")
-
-data |> ggplot(aes(x = median_household_income, 
-                   y = eating_establishments_per_km2,
-                   colour = toronto_region)) +
-  geom_point(alpha = 0.5) + 
-  scale_x_continuous(labels = scales::label_dollar()) +
-  labs(x = "Median Household Income",
        y = "Eating Establishments per km^2",
        colour = "Region")
 ```
@@ -158,29 +137,16 @@ plot1 <- data |> ggplot(aes(x = pct_highrise, y = eating_establishments_per_km2)
   geom_point(alpha = 0.5) + 
   scale_y_log10() + 
     labs(x = "High-Rise Housing (%)",
-         y = "log(Establishments per km^2)")
+         y = "Establishments per km^2")
   
 plot2 <- data |> ggplot(aes(x = population_density,
                             y = eating_establishments_per_km2)) +
   geom_point(alpha = 0.5) + 
   scale_x_log10() +
   scale_y_log10() + 
-  labs(x = "log(Population per km^2)")
-
-plot1_nolog <- data |> ggplot(aes(x = pct_highrise, y = eating_establishments_per_km2)) +
-  geom_point(alpha = 0.5) + 
-  labs(x = "High-Rise Housing (%)",
-       y = "Establishments per km^2")
-
-plot2_nolog <- data |> ggplot(aes(x = population_density,
-                            y = eating_establishments_per_km2)) +
-  geom_point(alpha = 0.5) + 
-  labs(x = "Population per km^2")
+  labs(x = "Population per km^2", y = NULL)
 
 plot_grid(plot1, plot2)
-plot_grid(plot1_nolog, plot2_nolog)
-
-            
 ```
 
 ## Q1: Summary Table
@@ -199,7 +165,6 @@ data |> group_by("Income Group" = income_group) |>
 ```
 
 ## Insights for Q1
-
 - 
 
 ## Question #2: \[Eric - How does the variety of food establishments — sit-down eating establishments vs. takeout vs. sidewalk cafés — differ across neighbourhoods with different socioeconomic profiles\]
