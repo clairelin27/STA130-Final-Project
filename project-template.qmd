@@ -63,7 +63,7 @@ file = "toronto_neighbourhoods_STA130.csv"
 
 - \[Any transformations, new variables created\]
 
-## Question #1: \[How does median household income relate to the density of eating and drinking establishments (per $km^2$ ) across Toronto's 158 neighbourhoods? - Claire Lin\]
+## Question #1: \[Question Statement - Claire Lin\]
 
 How does median household income relate to the density of eating and drinking establishments (per $km^2$) across Toronto's 158 neighbourhoods?
 
@@ -188,9 +188,9 @@ plot_grid(plot1_nolog, plot2_nolog)
 
 ```{r q1-table}
 #Your summary table here
-data |> group_by(income_group) |> 
+data |> group_by("Income Group" = income_group) |> 
   summarise(
-    Neihgbourhoods = n(),
+    'Neighbourhoods' = n(),
     'Min Income' = min(median_household_income),
     'Max Income' = max(median_household_income),
     'Median Density' = round(median(eating_establishments_per_km2), 1),
@@ -230,7 +230,7 @@ data |> group_by(income_group) |>
 library(tidyverse)
 library(knitr)
 
-toronto <- read_csv("https://raw.githubusercontent.com/skyepaphora/STA130-FA26/main/Project/toronto_neighbourhoods_STA130.csv")
+toronto <- read_csv(file)
 
 toronto <- toronto |>
   mutate(
@@ -244,13 +244,16 @@ ggplot(data = toronto, aes(x = low_income_group, y = eating_establishments_per_k
   geom_boxplot() +
   labs(x = "Low-income group", y = "Eating establishments per km2")
 ```
+
 ## Q2: Visualization 2
 
 ```{r q2-plot3}
 
 toronto |> ggplot(aes(x = low_income_group, y = takeout_share_pct)) + geom_boxplot() + labs(x = "Low-income group", y = "Takeout share (%)")
 ```
+
 ## Q2 Summary Table
+
 ```{r q2-table}
 toronto |>
   group_by(low_income_group) |>
