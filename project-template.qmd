@@ -511,15 +511,85 @@ summary_data |>
   )
 ```
 
-## Question #4: \[Name - Question Statement\] (if applicable)
+## Question #4: Mana Gholizadeh - How does median household income relate to the number of licensed entertainment venues across Toronto's 158 neighbourhoods?
+
+- Comparing venue counts across Toronto's 158 neighbourhoods helps the city see whether higher-income neighbourhoods tend to have more local entertainment options. This addresses the leisure side of our group's theme.
 
 ## Q4: Variables & Approach
 
+**Variables used:**
+
+- **Outcome variable:** Number of licensed entertainment venues recorded in each neighbourhood, including nightclubs and amusement establishments.
+- **Explanatory variable:** Median annual household income in each neighbourhood in 2020, measured in Canadian dollars.
+
+**New variables/groups defined:**
+
+- **Income group:** We grouped neighbourhoods by median household income for the summary table. The lower half had incomes below \$84,500, and the upper half had incomes of \$84,500 or more. Each group contained 79 neighbourhoods.
+
+```{r q4-prepare, echo=FALSE}
+q4_data <- read_csv("toronto_neighbourhoods_STA130.csv") |>
+  select(neighbourhood, median_household_income, num_entertainment_venues) |>
+  mutate(
+    income_group = case_when(
+      median_household_income <median(median_household_income) ~ "Lower half", TRUE ~ "Upper half"
+    )
+  )
+
+q4_summary <- q4_data |>
+  group_by(income_group) |>
+  summarise(
+    neighbourhoods = n(),
+    zero_venues = sum(num_entertainment_venues == 0),
+    median_venues = median(num_entertainment_venues),
+    mean_venues = mean(num_entertainment_venues),
+    max_venues = max(num_entertainment_venues)
+  ) |>
+  mutate(pct_zero = 100*zero_venues / neighbourhoods)
+  
+```
+
 ## Q4: Visualization
+
+```{r q4-plot, echo=FALSE, fig.width=10, fig.height=3.8, out.width="98%"}
+q4_scatter <- q4_data |>
+  ggplot(aes(x = median_household_income / 1000, 
+             y = num_entertainment_venues)) +
+  geom_point(alpha = 0.5, size = 2) +
+  labs(
+    title = "Venue counts by income",
+    x = "Median household income in 2020 (thousands of CAD)",
+    y = "Number of licensed venues",
+    caption = "Each point represents one Toronto neighbourhood."
+  )
+
+q4_bar <- q4_summary |>
+  ggplot(aes(x = income_group, y = pct_zero)) +
+  geom_bar(stat = "identity") +
+  labs(
+    title = "Neighbourhoods with no venues",
+    x = "Neighbourhood income group",
+    y = "Neighbourhoods with no venues (%)",
+    caption = "Each percentage is based on 79 neighbourhoods."
+  )
+plot_grid(q4_scatter, q4_bar, nrow = 1)
+```
+
+- Among the 79 Toronto neighbourhoods in each income group, 28 in the lower half (35.4%) and 36 in the upper half (45.6%) had no recorded entertainment venues.
 
 ## Q4: Summary Table
 
-## Overall Limitations
+```{r q4-table, echo=FALSE}
+q4_summary |>
+  select(income_group, neighbourhoods, median_venues, mean_venues, max_venues) |>
+  kable(
+    digits = c(0, 0, 0, 2, 0),
+    col.names = c("Income group", "Neighbourhoods", "Median", "Mean", "Maximum"),
+    caption = "Licensed venues per neighbourhood by income group"
+  )
+```
+
+- The median was one venue in both income groups. On average, the lower half had 2.15 venues per neighbourhood and the upper half had 2.24.
+- The upper-income half had more neighbourhoods with zero venues (36 versus 28), but its maximum was also much larger (27 versus 13). Its slightly higher average therefore tells us little about whether a typical neighbourhood has more entertainment options. \## Overall Limitations
 
 It is optional to include this as a stand-alone section at the end, you could also choose to discuss this at the end of each research question
 
