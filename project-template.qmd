@@ -52,20 +52,9 @@ data <- read_csv(file) |> mutate(
 
 **Research Goal:** To see whether wealthier areas have more places to eat, relax, and spaces to spend time than lower income areas.
 
-**Target Population:** Toronto's 158 neighbourhoods. \[expand\]
+**Target Population:** Toronto's 158 neighbourhoods.
 
 **Audience:** The City of Toronto's City Planning groups and residents of Toronto.
-
-## Data Summary
-
-**Key Variables:**
-
-- Variable 1: \[Description\]
-- Variable 2: \[Description\]
-
-**Data Wrangling:**
-
-- \[Any transformations, new variables created\]
 
 ## Question #1: \[Question Statement - Claire Lin\]
 
@@ -73,11 +62,9 @@ How does median household income relate to the density of eating and drinking es
 
 Understandings these variables may help the residents and city of Toronto:
 
-- :
+- **Identify differences in access**: Highlights which neighbourhoods have fewer restaurants
 
-- **:**
-
-- **:**
+- **Guide city planning:** helps the city determine if income or location is a better indicator of businesses clustering in specific areas of the city
 
 ## Q1: Variables & Approach
 
@@ -102,7 +89,6 @@ Understandings these variables may help the residents and city of Toronto:
 ## Q1: Visualization 1
 
 ```{r q1-plot1}
-#Your plot code here 
 data |> mutate(
   income_group = factor(income_group, 
       labels = c('Q1 (lowest)', 'Q2', 'Q3', 'Q4 (highest)'))) |>
@@ -167,7 +153,15 @@ data |> group_by("Income Group" = income_group) |>
   kable(caption = "Eating Establishment Density by Income Group")
 ```
 
-## \## Insights for Q1
+## Insights for Q1
+
+- Income does not predict density of restaurants. In Figure 1, Q4 (highest bin of median household income) has the lowest median of restaurant density per $km^2$ at 6.0 restaurants per $km^2$ , while Q3 has the highest at 10.2 restaurants per $km^2$.
+
+- Mean density by income group is misleading because for Q1, the mean density is 43.6 restaurants per $km^2$ which is greater than the median density at 8.8 restaurants per $km^2$, so it is more useful to compare medians as they don't vary as drastically as mean density among income groups.
+
+- Location is a key indicator of restaurant density. For example, in Figure 2, the densest neighbourhoods with eating establishments all fall under the Toronto and East York regions. Meanwhile, other regions stay relatively low regardless of median income level.
+
+- Population density is the strongest correlation to restaurant density. In Figure 3, a regression line performed on the logarithmic values of population per $km^2$ and eating establishments per $km^2$ indicate a strong linear relationship.
 
 ## Question #2: \[Eric - How does the variety of food establishments — sit-down eating establishments vs. takeout vs. sidewalk cafés — differ across neighbourhoods with different socioeconomic profiles\]
 
@@ -563,26 +557,30 @@ q4_summary |>
 
 ## Insights for Q4
 
+- 
+
 **Data Limitations:**
 
-- \[Limitation 1\]
-- \[Limitation 2\]
+- Our data only considers licensed restaurants and venues. It doesn't account for price, quality, transit availability, and other factors that may influence individual decisions. Furthermore, entertainment venues are rare with 41% of neighbourhoods without one.
+- Variables based on density are skewed by the Toronto and East York regions and don't account for variables such as commercial activity and industry sectors that may be less active during the after-work hours.
 
 **Future Directions:**
 
-- \[How these could be addressed\]
+- Further data on the purpose of each neighbourhood or area of land may allow us to filter out more commercial regions of Toronto to form a stronger conclusion.
+- Incorporating external data on price, cuisine, transit availability may indicate a stronger correlation.
+- External data on regions would allow us to create a chloropleth map to group clusters of businesses to guide residents and visitors to more businesses and the City of Toronto to make the best use of the geographical location of people and businesses.
 
 ## Overall Conclusion
 
 **Key Findings:**
 
-- \[Finding 1 related to theme\]
-- \[Finding 2 related to theme\]
-- \[Finding 3 related to theme\]
+- Income alone is a weak predictor of neighbourhood entertainment options because there is not a strong correlation between income or restaurant density or parkland share. Entertainment venues are also rare in upper and lower income thresholds.
+- Physical location in Toronto and population density are better indicators of restaurant density than income and parkland share.
+- Neighbourhoods that fall into the first quartile of median household income have lower eating-out and taking-out habits, despite the ratio of takeout and sit-down locations being similar across regions.
 
 **Connection to Theme:**
 
-\[How findings relate back to unifying theme\]
+We expected wealthier neigbourhoods to have more dining and leisure options. Instead, availability relies more on where people live and business clusters, mainly in the Toronto and East York regions. For the City of Toronto, this suggests that looking at geography and land use when trying to bridge equality gaps in entertainment availability.
 
 ## References & Acknowledgements (if applicable)
 
