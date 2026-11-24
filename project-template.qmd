@@ -40,8 +40,6 @@ out.width = "80%"
 file = "toronto_neighbourhoods_STA130.csv"
 data <- read_csv(file) |> mutate(
   income_group = ntile(median_household_income, 4),
-  pct_bachelors_or_higher = pct_bachelors_only_25_64 + 
-    pct_masters_25_64 + pct_doctorate_25_64,
   population_density = population / neighbourhood_area_km2
 )
 ```
@@ -72,7 +70,7 @@ Understandings these variables may help the residents and city of Toronto:
 
 - Outcome Variable: Density of Licensed Eating and Drinking Establishments (per $km^2$)
 
-- Explanatory Variables: Median Household Income and Percentage of Adults with a Bachelor's Degree or Higher
+- Explanatory Variables: Median Household Income
 
 - Context Variables: Toronto Region, Population Density, High-Rise Housing Percentage
 
