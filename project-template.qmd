@@ -1,6 +1,6 @@
 ---
-title: "The Disparity of Wealth on Entertainment Options in Toronto"
-author: "Claire Lin, Eric Song, Layla Tait, Mana Gholizadeh | Group #0115-B"
+title: "Wealth on Dining and Entertainment Options in Toronto"
+author: "Claire Lin, Eric Song, Layla Tait, Mana Gholizadeh | Team 115-B"
 date: today
 format:
   beamer:
@@ -40,7 +40,8 @@ out.width = "80%"
 file = "toronto_neighbourhoods_STA130.csv"
 data <- read_csv(file) |> mutate(
   income_group = ntile(median_household_income, 4),
-  population_density = population / neighbourhood_area_km2
+  population_density = population / neighbourhood_area_km2,
+  toronto_region = str_remove(toronto_region, " Community Council")
 )
 ```
 
@@ -54,15 +55,17 @@ data <- read_csv(file) |> mutate(
 
 **Audience:** The City of Toronto's City Planning groups and residents of Toronto.
 
-## Question #1: \[Question Statement - Claire Lin\]
+## Question #1: Income and Dining Density - Claire Lin
 
 How does median household income relate to the density of eating and drinking establishments (per $km^2$) across Toronto's 158 neighbourhoods?
 
-Understandings these variables may help the residents and city of Toronto:
+Understanding these variables may help the residents and city of Toronto:
 
-- **Identify differences in access**: Highlights which neighbourhoods have fewer restaurants
+- **Identify differences in access**: highlights which neighbourhoods have fewer eating and drinking establishments
 
 - **Guide city planning:** helps the city determine if income or location is a better indicator of businesses clustering in specific areas of the city
+
+- **Connection to theme:** dining is a main leisure option, so this tests whether higher income areas have more options
 
 ## Q1: Variables & Approach
 
@@ -81,12 +84,11 @@ Understandings these variables may help the residents and city of Toronto:
   - Q2: \$76,500-\$85,000
   - Q3: \$85,000-\$95,000
   - Q4: \$96,000-\$222,000
-- Percent of Bachelor's Degree or Higher: creates a new variable based on total percent of individuals who have a bachelor's degree or higher
-- Population Density: used as context for density of population in Toronto neighbourhoods
+- Population Density: measures the amount of people living in each neighbourhood against area
 
 ## Q1: Visualization 1
 
-```{r q1-plot1}
+```{r q1-plot1, out.height = "65%", fig.align = "center", fig.cap = "Eating and drinking establishments per km² by income group (log scale). Lines show medians."}
 data |> mutate(
   income_group = factor(income_group, 
       labels = c('Q1 (lowest)', 'Q2', 'Q3', 'Q4 (highest)'))) |>
@@ -95,12 +97,12 @@ data |> mutate(
         geom_boxplot(alpha = 0.5) + scale_y_log10() +
   labs(title = "Eating Establishments by Household Income",
        x = "Median Household Income Group", 
-       y = "Eating Establishments per km^2") + theme(plot.title = element_text(hjust = 0.5))
+       y = "Eating Establishments per km²") + theme(plot.title = element_text(hjust = 0.5))
 ```
 
 ## Q1: Visualization 2
 
-```{r q1-plot2}
+```{r q1-plot2,out.height = "65%", fig.align = "center", fig.cap = "Eating and drinking establishments per km² by median household income, coloured by region (log scale)."}
 #Your plot code here 
 data |> ggplot(aes(x = median_household_income, 
                    y = eating_establishments_per_km2,
@@ -109,19 +111,18 @@ data |> ggplot(aes(x = median_household_income,
   scale_y_log10() +
   scale_x_continuous(labels = scales::label_dollar()) +
   labs(x = "Median Household Income",
-       y = "Eating Establishments per km^2",
+       y = "Eating Establishments per km²",
        colour = "Region")
 ```
 
 ## Q1: Visualization 3
 
-```{r q1-plot3}
-#Your plot code here
+```{r q1-plot3, fig.width = 7, fig.height = 3.2, fig.align = "center", fig.cap = "Eating and drinking establishments per km² by high-rise housing (%) and population per km² (log scale). The blue line is the fitted trend."}
 plot1 <- data |> ggplot(aes(x = pct_highrise, y = eating_establishments_per_km2)) +
   geom_point(alpha = 0.5) + 
   scale_y_log10() + 
     labs(x = "High-Rise Housing (%)",
-         y = "Establishments per km^2")
+         y = "Establishments per km²")
   
 plot2 <- data |> ggplot(aes(x = population_density,
                             y = eating_establishments_per_km2)) +
@@ -129,7 +130,7 @@ plot2 <- data |> ggplot(aes(x = population_density,
   geom_smooth(method = "lm", se = FALSE) +
   scale_x_log10() +
   scale_y_log10() + 
-  labs(x = "Population per km^2", y = NULL)
+  labs(x = "Population per km²", y = NULL)
 
 model <- lm(log(eating_establishments_per_km2) ~ log(population_density), data = data)
 
@@ -140,30 +141,33 @@ plot_grid(plot1, plot2)
 
 ```{r q1-table}
 #Your summary table here
-data |> group_by("Income Group" = income_group) |> 
+data |> mutate(`Income Group` = 
+                 factor(income_group,
+                       labels = c("Q1 (lowest)", "Q2", "Q3", "Q4 (highest)"))) |> 
+  group_by(`Income Group`) |> 
   summarise(
     'Neighbourhoods' = n(),
-    'Min Income' = min(median_household_income),
-    'Max Income' = max(median_household_income),
+    'Min Income' = scales::dollar(min(median_household_income)),
+    'Max Income' = scales::dollar(max(median_household_income)),
     'Median Density' = round(median(eating_establishments_per_km2), 1),
     'Mean Density' = round(mean(eating_establishments_per_km2), 1)
   ) |>
-  kable(caption = "Eating Establishment Density by Income Group")
+  kable(caption = "Eating and Drinking Establishments per $km^2$ by Income Group")
 ```
 
 ## Insights for Q1
 
-- Income does not predict density of restaurants. In Figure 1, Q4 (highest bin of median household income) has the lowest median of restaurant density per $km^2$ at 6.0 restaurants per $km^2$ , while Q3 has the highest at 10.2 restaurants per $km^2$.
+- Higher income does not mean more eating and drinking establishments. Q4 (highest income) has the lowest median density (6.0 per $km^2$) and Q3 has the highest at 10.2 (Figure 1, Table 1)
 
-- Mean density by income group is misleading because for Q1, the mean density is 43.6 restaurants per $km^2$ which is greater than the median density at 8.8 restaurants per $km^2$, so it is more useful to compare medians as they don't vary as drastically as mean density among income groups.
+- Averages are misleading because Q1's mean (43.6) is above its median (8.8) because of a few dense downtown neighbourhoods, so comparing medians is the better option.
 
-- Location is a key indicator of restaurant density. For example, in Figure 2, the densest neighbourhoods with eating establishments all fall under the Toronto and East York regions. Meanwhile, other regions stay relatively low regardless of median income level.
+- Location matters. 19 of the 20 densest neighbourhoods are in Toronto and East York and other regions stay low at every income level (Figure 2).
 
-- Population density is the strongest correlation to restaurant density. In Figure 3, a regression line performed on the logarithmic values of population per $km^2$ and eating establishments per $km^2$ indicate a strong linear relationship.
+- Population density is the strongest correlation to establishment density. It explains about half of the variation in establishment density (Figure 3).
 
-## Question #2: \[Eric - How does the variety of food establishments — sit-down eating establishments vs. takeout vs. sidewalk cafés — differ across neighbourhoods with different socioeconomic profiles\]
+- For the City of Toronto: looking at location and land purpose is a better way to find neighbourhoods with fewer dining options than income alone.
 
-## Q2: Variables & Approach
+## Question #2: How does the variety of food establishments — sit-down eating establishments vs. takeout vs. sidewalk cafés — differ across neighbourhoods with different socioeconomic profiles - Eric
 
 **Variables:**
 
@@ -226,9 +230,7 @@ toronto |>
   kable(caption = "Food variety by low-income group")
 ```
 
-## Insights for Q2
-
-## Question #3: \[Layla - How do Toronto parks and food establishments around them differ between lower-income and higher-income neighborhoods?\]
+## Question #3: How do Toronto parks and food establishments around them differ between lower-income and higher-income neighborhoods? - Layla
 
 Understandings these variables may help the residents and city of Toronto:
 
@@ -308,45 +310,6 @@ plot_grid(p_eat_log, p_take_log)
 ```
 
 ## Q3: Visualization 2
-
-```{r}
-library(tidyverse)
-library(cowplot)
-
-data <- data |>
-  mutate(
-    income_group = ntile(median_household_income, 4),
-    income_label = factor(
-      income_group,
-      levels = 1:4,
-      labels = c("Q1 (lowest)", "Q2", "Q3", "Q4 (highest)")
-    )
-  )
-
-p_eat_log <- ggplot(data, aes(x = income_label, y = eating_establishments_per_km2)) +
-  geom_boxplot(alpha = 0.5) +
-  scale_y_log10() +
-  labs(
-    title = "Eating Establishments by Income",
-    x = "Median Household Income Group",
-    y = "log(Eating Establishments per km^2)"
-  ) +
-  theme(plot.title = element_text(hjust = 0.5))
-
-p_take_log <- ggplot(data, aes(x = income_label, y = takeout_food_per_km2)) +
-  geom_boxplot(alpha = 0.5) +
-  scale_y_log10() +
-  labs(
-    title = "Take-Out Food by Income",
-    x = "Median Household Income Group",
-    y = "log(Take-Out Food per km^2)"
-  ) +
-  theme(plot.title = element_text(hjust = 0.5))
-
-plot_grid(p_eat_log, p_take_log)
-```
-
-## Q3: Visualization 3
 
 ```{r}
 #| fig-height: 8
@@ -471,13 +434,9 @@ summary_data |>
   )
 ```
 
-## Insights for Q3
-
 ## Question #4: Mana Gholizadeh - How does median household income relate to the number of licensed entertainment venues across Toronto's 158 neighbourhoods?
 
-- Comparing venue counts across Toronto's 158 neighbourhoods helps the city see whether higher-income neighbourhoods tend to have more local entertainment options. This addresses the leisure side of our group's theme.
-
-## Q4: Variables & Approach
+Comparing venue counts across Toronto's 158 neighbourhoods helps the city see whether higher-income neighbourhoods tend to have more local entertainment options. This addresses the leisure side of our group's theme.
 
 **Variables used:**
 
@@ -553,39 +512,27 @@ q4_summary |>
 - The median was one venue in both income groups. On average, the lower half had 2.15 venues per neighbourhood and the upper half had 2.24.
 - The upper-income half had more neighbourhoods with zero venues (36 versus 28), but its maximum was also much larger (27 versus 13). Its slightly higher average therefore tells us little about whether a typical neighbourhood has more entertainment options.
 
-## Insights for Q4
-
-- 
+## Limitations and Future Applications
 
 **Data Limitations:**
 
 - Our data only considers licensed restaurants and venues. It doesn't account for price, quality, transit availability, and other factors that may influence individual decisions. Furthermore, entertainment venues are rare with 41% of neighbourhoods without one.
-- Variables based on density are skewed by the Toronto and East York regions and don't account for variables such as commercial activity and industry sectors that may be less active during the after-work hours.
+- Density values are skewed by Toronto and East York and the data has no information on business hours and commercial areas
 
 **Future Directions:**
 
 - Further data on the purpose of each neighbourhood or area of land may allow us to filter out more commercial regions of Toronto to form a stronger conclusion.
 - Incorporating external data on price, cuisine, transit availability may indicate a stronger correlation.
-- External data on regions would allow us to create a chloropleth map to group clusters of businesses to guide residents and visitors to more businesses and the City of Toronto to make the best use of the geographical location of people and businesses.
+- Use a map of neighbourhood boundaries to show where businesses cluster
 
 ## Overall Conclusion
 
 **Key Findings:**
 
-- Income alone is a weak predictor of neighbourhood entertainment options because there is not a strong correlation between income or restaurant density or parkland share. Entertainment venues are also rare in upper and lower income thresholds.
-- Physical location in Toronto and population density are better indicators of restaurant density than income and parkland share.
-- Neighbourhoods that fall into the first quartile of median household income have lower eating-out and taking-out habits, despite the ratio of takeout and sit-down locations being similar across regions.
+- Income alone is a weak predictor of neighbourhood entertainment options. Eating and drinking establishment density does not rise with income, parkland shows no consistent pattern with income, and entertainment venues are rare.
+- Location and population density predict establishment density better than income. 19 of the 20 densest neighbourhoods are in Toronto and East York.
+- Neighbourhoods with more low-income residents have more eating and takeout places per km² (9-10 vs. 6), but a similar takeout and sit-down mix.
 
 **Connection to Theme:**
 
-We expected wealthier neigbourhoods to have more dining and leisure options. Instead, availability relies more on where people live and business clusters, mainly in the Toronto and East York regions. For the City of Toronto, this suggests that looking at geography and land use when trying to bridge equality gaps in entertainment availability.
-
-## References & Acknowledgements (if applicable)
-
-**References:**
-
-- \[Citation 1, if applicable\]
-
-**Acknowledgements:**
-
-- \[Any acknowledgements, if applicable\]
+We expected wealthier neigbourhoods to have more dining and leisure options. Instead, availability follows where people live and business clusters, mainly in the Toronto and East York. For the City, this suggests that looking at geography and land when addressing gaps in equality in entertainment availability.
