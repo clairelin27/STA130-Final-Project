@@ -167,94 +167,175 @@ data |> mutate(`Income Group` =
 
 - For the City of Toronto: looking at location and land purpose is a better way to find neighbourhoods with fewer dining options than income alone.
 
-## Question #2: How does the variety of food establishments — sit-down eating establishments vs. takeout vs. sidewalk cafés — differ across neighbourhoods with different socioeconomic profiles - Eric
+## Question #2: Food Establishment Variety
 
-**Variables:**
-
-- low_income_pct
-
-- unemployment_rate
-
-- eating_establishments_per_km2
-
-- takeout_food_per_km2
-
-- num_sidewalk_cafes
-
-**New variables/groups defined:**
-
-- low_income_group (Low/Medium/High tertiles)
-- takeout_share_pct
-
-## Q2: Visualization 1
-
-```{r q2-plot1}
+```{r q2-data}
 library(tidyverse)
 library(knitr)
 
+# Load dataset
 toronto <- read_csv(file)
 
+# Create new variables and groups
 toronto <- toronto |>
   mutate(
     low_income_group = ntile(low_income_pct, 3),
-    low_income_group = factor(low_income_group, levels = c(1, 2, 3), labels = c("Low", "Medium", "High")),
-    total_food = num_eating_establishments + num_takeout_food,
-    takeout_share_pct = num_takeout_food / total_food * 100
-  )
 
-ggplot(data = toronto, aes(x = low_income_group, y = eating_establishments_per_km2)) +
-  geom_boxplot() +
-  labs(x = "Low-income group", y = "Eating establishments per km2")
+    low_income_group = factor(
+      low_income_group,
+      levels = c(1, 2, 3),
+      labels = c("Low", "Medium", "High")
+    ),
+
+    total_food = num_eating_establishments + num_takeout_food,
+
+    takeout_share_pct = if_else(
+      total_food > 0,
+      num_takeout_food / total_food * 100,
+      NA_real_
+    )
+  )
+```
+
+## Q2: Visualization 1
+
+### Eating Establishment Density
+
+```{r q2-plot1}
+ggplot(
+  data = toronto,
+  aes(
+    x = low_income_group,
+    y = eating_establishments_per_km2
+  )
+) +
+  geom_boxplot(na.rm = TRUE) +
+  labs(
+    title = "Eating Establishments Across Low-Income Groups",
+    x = "Low-Income Group",
+    y = "Eating Establishments per km2"
+  ) +
+  theme_minimal()
 ```
 
 ## Q2: Visualization 2
 
-```{r q2-plot3}
+### Takeout Share
 
-toronto |> ggplot(aes(x = low_income_group, y = takeout_share_pct)) + geom_boxplot() + labs(x = "Low-income group", y = "Takeout share (%)")
+```{r q2-plot2}
+ggplot(
+  data = toronto,
+  aes(
+    x = low_income_group,
+    y = takeout_share_pct
+  )
+) +
+  geom_boxplot(na.rm = TRUE) +
+  labs(
+    title = "Takeout Share Across Low-Income Groups",
+    x = "Low-Income Group",
+    y = "Takeout Share (%)"
+  ) +
+  theme_minimal()
 ```
 
-## Q2 Summary Table
+## Q2: Visualization 3
+
+### Takeout Establishment Density
+
+```{r q2-plot3}
+ggplot(
+  data = toronto,
+  aes(
+    x = low_income_group,
+    y = takeout_food_per_km2
+  )
+) +
+  geom_boxplot(na.rm = TRUE) +
+  labs(
+    title = "Takeout Establishment Density Across Groups",
+    x = "Low-Income Group",
+    y = "Takeout Establishments per km2"
+  ) +
+  theme_minimal()
+```
+
+## Q2: Visualization 4
+
+### Sidewalk Cafés
+
+```{r q2-plot4}
+ggplot(
+  data = toronto,
+  aes(
+    x = low_income_group,
+    y = num_sidewalk_cafes
+  )
+) +
+  geom_boxplot(na.rm = TRUE) +
+  labs(
+    title = "Sidewalk Cafés Across Low-Income Groups",
+    x = "Low-Income Group",
+    y = "Number of Sidewalk Cafés"
+  ) +
+  theme_minimal()
+```
+
+## Q2: Summary Table
 
 ```{r q2-table}
 toronto |>
   group_by(low_income_group) |>
   summarise(
-    Count = n(),
-    `Median low_income_pct` = round(median(low_income_pct), 1),
-    `Median eating per km2` = round(median(eating_establishments_per_km2), 1),
-    `Median takeout per km2` = round(median(takeout_food_per_km2), 1),
-    `Median takeout share (%)` = round(median(takeout_share_pct, na.rm = TRUE), 1),
-    `Median sidewalk cafes` = round(median(num_sidewalk_cafes), 1)
+    Neighbourhoods = n(),
+
+    `Median low-income residents (%)` =
+      round(median(low_income_pct, na.rm = TRUE), 1),
+
+    `Median eating establishments per km2` =
+      round(median(eating_establishments_per_km2, na.rm = TRUE), 1),
+
+    `Median takeout establishments per km2` =
+      round(median(takeout_food_per_km2, na.rm = TRUE), 1),
+
+    `Median takeout share (%)` =
+      round(median(takeout_share_pct, na.rm = TRUE), 1),
+
+    `Median sidewalk cafés` =
+      round(median(num_sidewalk_cafes, na.rm = TRUE), 1),
+
+    .groups = "drop"
   ) |>
-  kable(caption = "Food variety by low-income group")
+  kable(
+    caption = "Food Establishment Variety Across Low-Income Groups"
+  )
 ```
 
 ## Question #3: How do Toronto parks and food establishments around them differ between lower-income and higher-income neighborhoods? - Layla
 
 Understandings these variables may help the residents and city of Toronto:
 
-- Equitable access to green spaces and recreations: shows whether lower-income neighbourhoods have comparable parkland (pct_parkland), total park area (park_area_km2), park counts (num_parks) and free/public amentities compared to higher-income neighbourhoods
+- Equitable access to green spaces and recreations: shows whether lower-income neighborhoods have comparable parkland, total park area, park counts, and free/public amenities compared to higher-income neighborhoods
 
-- Food environment and park proximity: helps identify whether food establishments near parks differ across income tiers (for example, access to everyday dining/food options versus higher-cost or sit-down establishments around neighbourhood parks).
+- Food environment and park proximity: helps identify whether food establishments near parks differ across income tiers (for example, access to everyday dining/food options versus higher-cost or sit-down establishments around neighborhood parks).
 
-- urban planning and resources allocation: guides the city of toronto in prioritizing park maintenance, new recreational facilities, and community investments un underserved neighbourhoods
+- urban planning and resources allocation: guides the city of Toronto in prioritizing park maintenance, new recreational facilities, and community investments un undeserved neighborhoods
 
 ## Q3: Variables & Approach
 
 **Variables used:**
 
-Outcome varibles:
+Outcome variables:
 
-- Parks and Recreation: num_parks, park_area_km2, pct_parkland, num_tennis_courts, has_tennis_courts, num_playgrounds, num_pickleball_courts, num_sport_fields, num_ball_diamonds, num_splash_pads, num_basketball_courts, num_community_gardens
+- Parks and Recreation: number of parks, types of parks (tennis courts, playground, pickle ball, baseball diamonds...)
 
-- Food establishments: num_eating_establishment, eating_establishments_per_km2, num_takeout_food, takeout_food_per_km2, num_sidewalk_cafes, has_sidewalk_cafes
+- Food establishments: number of food establishments, takeout options, sidewalk cafes
 
-- Household: median_household_income, low_income_pct
+- Household: medium household income and comparing high-income households and low-income households
 
 **New Variables/groups defined:**
 
-- Income group: this creates a categorical varible from median_household_income to compare lower-income versus higher-income neighborhoods.
+- Income group: this creates a categorical variable from median_household_income to compare lower-income versus higher-income neighborhoods.
 
 - Park summary: measures such as total recreation/court amenities per neighborhood or per km\^2
 
@@ -404,8 +485,13 @@ cowplot::plot_grid(
 ## Q3: Summary Table
 
 ```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
 library(tidyverse)
 library(knitr)
+library(scales)
 
 summary_data <- data |>
   filter(!is.na(median_household_income)) |>
@@ -422,17 +508,30 @@ summary_data |>
   group_by(income_label) |>
   summarise(
     Neighbourhoods = n(),
-    `Min Income` = min(median_household_income, na.rm = TRUE),
-    `Max Income` = max(median_household_income, na.rm = TRUE),
+    `Income Range` = paste0(
+      dollar(min(median_household_income, na.rm = TRUE)), " – ",
+      dollar(max(median_household_income, na.rm = TRUE))
+    ),
     `Median % Parkland` = round(median(pct_parkland, na.rm = TRUE), 1),
-    `Median Park Area (km^2)` = round(median(park_area_km2, na.rm = TRUE), 2),
-    `Median Eating / km^2` = round(median(eating_establishments_per_km2, na.rm = TRUE), 1),
-    `Median Takeout / km^2` = round(median(takeout_food_per_km2, na.rm = TRUE), 1)
+    `Median Park (km^2)` = round(median(park_area_km2, na.rm = TRUE), 2),
+    `Eating / km^2` = round(median(eating_establishments_per_km2, na.rm = TRUE), 1),
+    `Takeout / km^2` = round(median(takeout_food_per_km2, na.rm = TRUE), 1)
   ) |>
+  rename(`Income Group` = income_label) |>
   kable(
-    caption = "Summary of Household Income, Parkland, and Food Establishment Density Across Toronto Income Quartiles"
+    caption = "Household Income, Parkland, and Food Establishment Density by Toronto Income Quartile"
   )
 ```
+
+**Insights for Q#3:**
+
+- Q1 (lowest income) has the highest median parkland share (9.7%), followed closely by Q4 (9.3%), while middle-income groups dip (5.8% in Q2: 6.7% in Q3) though Q4 still has the largest median park size (0.31 km^2^ vs. 0.26 km^2^ in Q1). (Table 1)
+
+- Although Q1 and Q4 have similar parkland shares, Q1 has much higher median eating and takeout density (8.8 and 10.1 per km^2^) than Q4 (6.0 and 5.2 per km^2^) (Visualization 2).
+
+- Parkland ranges from near 0% to over 40% across all Income groups, while Toronto and East York consistently has the highest food density (Visualization 3).
+
+- Looking at park size and local food options together rather than income or parkland percentage alone better targets lower-income areas that need park upgrades and healthier food access.
 
 ## Question #4: Mana Gholizadeh - How does median household income relate to the number of licensed entertainment venues across Toronto's 158 neighbourhoods?
 
@@ -511,12 +610,25 @@ caption = "Licensed venues per neighbourhood by income group"
   )
 ```
 
+<<<<<<< HEAD
 - Both income groups had a median of one licensed entertainment venue per neighbourhood. The averages were similar, higher-income half averaged 2.24 venues, compared with 2.15 in the lower-income half.
 
 - The bar chart shows that zero recorded venues were more common in the higher-income half (36 of 79, or 45.6%) than in the lower-income half (28 of 79, or 35.4%). For Toronto, the share of neighbourhoods with zero recorded venues reveals a difference that the similar averages hide.
+=======
+- Both income groups had a median of one licensed entertainment venue per neighbourhood. The averages were similar, at 2.24 venues per neighbourhood in the higher-income half and 2.15 in the lower-income half.
+>>>>>>> 910139d916cedc6cf3182e3946e2ae1e16b91ffc
 
-**Q4 Insights, Limitations and Future Direction**
+- The bar chart shows that zero recorded venues were more common in the higher-income half (36 of 79, or 45.6%) than in the lower-income half (28 of 79, or 35.4%). For Toronto, the share of neighbourhoods with zero recorded venues reveals a difference that the similar averages hide.
 
+<<<<<<< HEAD
+=======
+## Q4 Insights, Limitations and Future Direction
+
+- The two neighbourhods with the most licensed entertainment venues had median household incomes of \$90,000 and \$92,000. Both were well below the highest neighbourhood income in the dataset.
+
+- The higher-income half had both the highest venue count (27) and more neighbourhoods with no recorded venue. That spread helps explain why the two groups can have similar averages while looking different on the ground.
+
+>>>>>>> 910139d916cedc6cf3182e3946e2ae1e16b91ffc
 - We counted licensed venues within neighbourhood boundaries. Residents may use venues in other neighbourhoods, so a future study could compare walking or transit time to the nearest venue.
 
 ## Limitations and Future Applications
@@ -539,7 +651,7 @@ caption = "Licensed venues per neighbourhood by income group"
 - Income alone is a weak predictor of neighbourhood entertainment options. Eating and drinking establishment density does not rise with income, parkland shows no consistent pattern with income, and entertainment venues are rare.
 - Location and population density predict establishment density better than income. 19 of the 20 densest neighbourhoods are in Toronto and East York.
 - Neighbourhoods with more low-income residents have more eating and takeout places per km² (9-10 vs. 6), but a similar takeout and sit-down mix.
-- Both neighbourhoods in the lower-income group and higher-income group( median household incomes below \$84,500 and those with incomes of \$84,500 or more) had a median of one licensed entertainment venue. No venues were recorded in 35.4% of the lower-income group and 45.6% of the higher-income group. This suggests that income alone gives the City an incomplete picture of where entertainment venues are located.
+- Neighbourhoods with median household incomes below \$84,500 and those at or above \$84,500 each had a median od one licensed venue. The share with no recorded venues was 35.4% for the lower-income half and 45.6% for the higher-income half. This suggests that income alone gives the City an incomplete picture of where entertainment venues are located.
 
 **Connection to Theme:**
 
