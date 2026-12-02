@@ -510,12 +510,13 @@ col.names = c("Income group", "Neighbourhoods", "Median venues", "Average venues
 caption = "Licensed venues per neighbourhood by income group"
   )
 ```
--   Both income groups had a median of one licensed entertainment venue per neighbourhood. The averages were similar, higher-income half averaged 2.24 venues, compared with 2.15 in the lower-income half.
+-   Both income groups had a median of one licensed entertainment venue per neighbourhood. The averages were similar, at 2.24 venues per neighbourhood in the higher-income half and 2.15 in the lower-income half.
 
 -   The bar chart shows that zero recorded venues were more common in the higher-income half (36 of 79, or 45.6%) than in the lower-income half (28 of 79, or 35.4%). For Toronto, the share of neighbourhoods with zero recorded venues reveals a difference that the similar averages hide.
 
-**Q4 Insights, Limitations and Future Direction**
-
+## Q4 Insights, Limitations and Future Direction
+-   The two neighbourhods with the most licensed entertainment venues had median household incomes of \$90,000 and \$92,000. Both were well below the highest neighbourhood income in the dataset.
+-   The higher-income half had both the highest venue count (27) and more neighbourhoods with no recorded venue. That spread helps explain why the two groups can have similar averages while looking different on the ground
 -   We counted licensed venues within neighbourhood boundaries. Residents may use venues in other neighbourhoods, so a future study could compare walking or transit time to the nearest venue.
 
 ## Limitations and Future Applications
