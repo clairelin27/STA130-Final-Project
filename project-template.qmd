@@ -167,7 +167,6 @@ data |> mutate(`Income Group` =
 
 - For the City of Toronto: looking at location and land purpose is a better way to find neighbourhoods with fewer dining options than income alone.
 
-
 ## Question #2: Food Establishment Variety
 
 ```{r q2-data}
@@ -199,6 +198,7 @@ toronto <- toronto |>
 ```
 
 ## Q2: Visualization 1
+
 ### Eating Establishment Density
 
 ```{r q2-plot1}
@@ -219,6 +219,7 @@ ggplot(
 ```
 
 ## Q2: Visualization 2
+
 ### Takeout Share
 
 ```{r q2-plot2}
@@ -239,6 +240,7 @@ ggplot(
 ```
 
 ## Q2: Visualization 3
+
 ### Takeout Establishment Density
 
 ```{r q2-plot3}
@@ -259,6 +261,7 @@ ggplot(
 ```
 
 ## Q2: Visualization 4
+
 ### Sidewalk Cafés
 
 ```{r q2-plot4}
@@ -312,27 +315,27 @@ toronto |>
 
 Understandings these variables may help the residents and city of Toronto:
 
-- Equitable access to green spaces and recreations: shows whether lower-income neighbourhoods have comparable parkland (pct_parkland), total park area (park_area_km2), park counts (num_parks) and free/public amentities compared to higher-income neighbourhoods
+- Equitable access to green spaces and recreations: shows whether lower-income neighborhoods have comparable parkland, total park area, park counts, and free/public amenities compared to higher-income neighborhoods
 
-- Food environment and park proximity: helps identify whether food establishments near parks differ across income tiers (for example, access to everyday dining/food options versus higher-cost or sit-down establishments around neighbourhood parks).
+- Food environment and park proximity: helps identify whether food establishments near parks differ across income tiers (for example, access to everyday dining/food options versus higher-cost or sit-down establishments around neighborhood parks).
 
-- urban planning and resources allocation: guides the city of toronto in prioritizing park maintenance, new recreational facilities, and community investments un underserved neighbourhoods
+- urban planning and resources allocation: guides the city of Toronto in prioritizing park maintenance, new recreational facilities, and community investments un undeserved neighborhoods
 
 ## Q3: Variables & Approach
 
 **Variables used:**
 
-Outcome varibles:
+Outcome variables:
 
-- Parks and Recreation: num_parks, park_area_km2, pct_parkland, num_tennis_courts, has_tennis_courts, num_playgrounds, num_pickleball_courts, num_sport_fields, num_ball_diamonds, num_splash_pads, num_basketball_courts, num_community_gardens
+- Parks and Recreation: number of parks, types of parks (tennis courts, playground, pickle ball, baseball diamonds...)
 
-- Food establishments: num_eating_establishment, eating_establishments_per_km2, num_takeout_food, takeout_food_per_km2, num_sidewalk_cafes, has_sidewalk_cafes
+- Food establishments: number of food establishments, takeout options, sidewalk cafes
 
-- Household: median_household_income, low_income_pct
+- Household: medium household income and comparing high-income households and low-income households
 
 **New Variables/groups defined:**
 
-- Income group: this creates a categorical varible from median_household_income to compare lower-income versus higher-income neighborhoods.
+- Income group: this creates a categorical variable from median_household_income to compare lower-income versus higher-income neighborhoods.
 
 - Park summary: measures such as total recreation/court amenities per neighborhood or per km\^2
 
@@ -482,8 +485,13 @@ cowplot::plot_grid(
 ## Q3: Summary Table
 
 ```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
 library(tidyverse)
 library(knitr)
+library(scales)
 
 summary_data <- data |>
   filter(!is.na(median_household_income)) |>
@@ -500,23 +508,36 @@ summary_data |>
   group_by(income_label) |>
   summarise(
     Neighbourhoods = n(),
-    `Min Income` = min(median_household_income, na.rm = TRUE),
-    `Max Income` = max(median_household_income, na.rm = TRUE),
+    `Income Range` = paste0(
+      dollar(min(median_household_income, na.rm = TRUE)), " – ",
+      dollar(max(median_household_income, na.rm = TRUE))
+    ),
     `Median % Parkland` = round(median(pct_parkland, na.rm = TRUE), 1),
-    `Median Park Area (km^2)` = round(median(park_area_km2, na.rm = TRUE), 2),
-    `Median Eating / km^2` = round(median(eating_establishments_per_km2, na.rm = TRUE), 1),
-    `Median Takeout / km^2` = round(median(takeout_food_per_km2, na.rm = TRUE), 1)
+    `Median Park (km^2)` = round(median(park_area_km2, na.rm = TRUE), 2),
+    `Eating / km^2` = round(median(eating_establishments_per_km2, na.rm = TRUE), 1),
+    `Takeout / km^2` = round(median(takeout_food_per_km2, na.rm = TRUE), 1)
   ) |>
+  rename(`Income Group` = income_label) |>
   kable(
-    caption = "Summary of Household Income, Parkland, and Food Establishment Density Across Toronto Income Quartiles"
+    caption = "Household Income, Parkland, and Food Establishment Density by Toronto Income Quartile"
   )
 ```
 
+**Insights for Q#3:**
+
+- Q1 (lowest income) has the highest median parkland share (9.7%), followed closely by Q4 (9.3%), while middle-income groups dip (5.8% in Q2: 6.7% in Q3) though Q4 still has the largest median park size (0.31 km^2^ vs. 0.26 km^2^ in Q1). (Table 1)
+
+- Although Q1 and Q4 have similar parkland shares, Q1 has much higher median eating and takeout density (8.8 and 10.1 per km^2^) than Q4 (6.0 and 5.2 per km^2^) (Visualization 2).
+
+- Parkland ranges from near 0% to over 40% across all Income groups, while Toronto and East York consistently has the highest food density (Visualization 3).
+
+- Looking at park size and local food options together rather than income or parkland percentage alone better targets lower-income areas that need park upgrades and healthier food access.
+
 ## Question #4: Mana Gholizadeh - How does median household income relate to the number of licensed entertainment venues across Toronto's 158 neighbourhoods?
 
--   Our group studies how neighbourhood socioeconomic conditions relate to dining and leisure options across Toronto. This question focuses on licensed entertainment venues.
+- Our group studies how neighbourhood socioeconomic conditions relate to dining and leisure options across Toronto. This question focuses on licensed entertainment venues.
 
--   Comparing venue counts across Toronto's 158 neighbourhoods helps the City of Toronto see where neighbourhoods have few or no recorded entertainment venues and how that varies with household income.
+- Comparing venue counts across Toronto's 158 neighbourhoods helps the City of Toronto see where neighbourhoods have few or no recorded entertainment venues and how that varies with household income.
 
 ## Variables & Approach
 
@@ -588,16 +609,18 @@ col.names = c("Income group", "Neighbourhoods", "Median venues", "Average venues
 caption = "Licensed venues per neighbourhood by income group"
   )
 ```
--   Both income groups had a median of one licensed entertainment venue per neighbourhood. The averages were similar, at 2.24 venues per neighbourhood in the higher-income half and 2.15 in the lower-income half.
 
--   The bar chart shows that zero recorded venues were more common in the higher-income half (36 of 79, or 45.6%) than in the lower-income half (28 of 79, or 35.4%). For Toronto, the share of neighbourhoods with zero recorded venues reveals a difference that the similar averages hide.
+- Both income groups had a median of one licensed entertainment venue per neighbourhood. The averages were similar, at 2.24 venues per neighbourhood in the higher-income half and 2.15 in the lower-income half.
+
+- The bar chart shows that zero recorded venues were more common in the higher-income half (36 of 79, or 45.6%) than in the lower-income half (28 of 79, or 35.4%). For Toronto, the share of neighbourhoods with zero recorded venues reveals a difference that the similar averages hide.
 
 ## Q4 Insights, Limitations and Future Direction
--   The two neighbourhods with the most licensed entertainment venues had median household incomes of \$90,000 and \$92,000. Both were well below the highest neighbourhood income in the dataset.
 
--   The higher-income half had both the highest venue count (27) and more neighbourhoods with no recorded venue. That spread helps explain why the two groups can have similar averages while looking different on the ground.
+- The two neighbourhods with the most licensed entertainment venues had median household incomes of \$90,000 and \$92,000. Both were well below the highest neighbourhood income in the dataset.
 
--   We counted licensed venues within neighbourhood boundaries. Residents may use venues in other neighbourhoods, so a future study could compare walking or transit time to the nearest venue.
+- The higher-income half had both the highest venue count (27) and more neighbourhoods with no recorded venue. That spread helps explain why the two groups can have similar averages while looking different on the ground.
+
+- We counted licensed venues within neighbourhood boundaries. Residents may use venues in other neighbourhoods, so a future study could compare walking or transit time to the nearest venue.
 
 ## Limitations and Future Applications
 
