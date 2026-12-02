@@ -505,7 +505,7 @@ q4_summary |>
   select(income_group, neighbourhoods, median_venues, mean_venues, max_venues) |>
   kable(
     digits = c(0, 0, 0, 2, 0),
-col.names = c("Income group", "Neighbourhoods", "Median venues", "Mean(average) venues", "Maximum venues"),
+col.names = c("Income group", "Neighbourhoods", "Median venues", "Average venues", "Maximum venues"),
 caption = "Licensed venues per neighbourhood by income group"
   )
 ```
@@ -538,8 +538,8 @@ caption = "Licensed venues per neighbourhood by income group"
 - Income alone is a weak predictor of neighbourhood entertainment options. Eating and drinking establishment density does not rise with income, parkland shows no consistent pattern with income, and entertainment venues are rare.
 - Location and population density predict establishment density better than income. 19 of the 20 densest neighbourhoods are in Toronto and East York.
 - Neighbourhoods with more low-income residents have more eating and takeout places per km² (9-10 vs. 6), but a similar takeout and sit-down mix.
-- Both neighbourhoods in the lower-income group and higher-income group( median household incomes below $84,500 and those with $84,500 or more) had a median of one licensed entertainment venue. No venues were recorded in 35.4% of the lower income group and 45.6% of the higher-income group. This suggests that income alone gives the City an incomplete picture of where entertainment venues are located.
+- Both neighbourhoods in the lower-income group and higher-income group( median household incomes below \$84,500 and those with incomes of \$84,500 or more) had a median of one licensed entertainment venue. No venues were recorded in 35.4% of the lower-income group and 45.6% of the higher-income group. This suggests that income alone gives the City an incomplete picture of where entertainment venues are located.
 
 **Connection to Theme:**
 
-We expected wealthier neigbourhoods to have more dining and leisure options. Instead, availability follows where people live and business clusters, mainly in the Toronto and East York. For the City, this suggests that looking at geography and land when addressing gaps in equality in entertainment availability.
+We expected wealthier neigbourhoods across Toronto to have more dining and leisure options. However, the relationship between income and local dining and leisure options varied by what we measured. Availability follows where people live and business clusters, mainly in the Toronto and East York. For the City, this suggests that looking at geography and land when addressing gaps in equality in entertainment availability.
