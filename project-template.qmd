@@ -439,7 +439,7 @@ summary_data |>
 -   Our group studies how neighbourhood socioeconomic conditions relate to dining and leisure options across Toronto. This question focuses on licensed entertainment venues.
 -   Comparing venue counts across Toronto's 158 neighbourhoods helps the City of Toronto see where neighbourhoods have few or no recorded entertainment venues and how that varies with household income.
 
-**Variables used:**
+## Variables & Approach
 
 - **Outcome variable:** Number of licensed entertainment venues recorded in each neighbourhood, including nightclubs and amusement establishments.
 - **Explanatory variable:** Median annual household income in each neighbourhood in 2020, measured in Canadian dollars.
