@@ -437,6 +437,7 @@ summary_data |>
 ## Question #4: Mana Gholizadeh - How does median household income relate to the number of licensed entertainment venues across Toronto's 158 neighbourhoods?
 
 -   Our group studies how neighbourhood socioeconomic conditions relate to dining and leisure options across Toronto. This question focuses on licensed entertainment venues.
+
 -   Comparing venue counts across Toronto's 158 neighbourhoods helps the City of Toronto see where neighbourhoods have few or no recorded entertainment venues and how that varies with household income.
 
 ## Variables & Approach
@@ -509,12 +510,11 @@ col.names = c("Income group", "Neighbourhoods", "Median venues", "Average venues
 caption = "Licensed venues per neighbourhood by income group"
   )
 ```
-
 -   Higher-income neighbourhoods did not typically have more licensed entertainment venues. Both income groups had a median of one licensed entertainment venue per neighbourhood. The averages were similar, higher-income half averaged 2.24 venues, compared with 2.15 in the lower-income half.
 
--   The bar chart shows that zero recorded venues were more common in the higher-income half (36 of 79, or 45.6%) than in the lower-income half (28 of 79, or 35.4%). For the City of Toronto, the share of neighbourhoods with zero recorded venues reveals a difference that the similar averages hide.
+-   The bar chart shows that zero recorded venues were more common in the higher-income half (36 of 79, or 45.6%) than in the lower-income half (28 of 79, or 35.4%). For Toronto, the share of neighbourhoods with zero recorded venues reveals a difference that the similar averages hide.
 
-**Q4 Limitations and Future Direction**
+**Q4 Insights, Limitations and Future Direction**
 
 -   We counted licensed venues within neighbourhood boundaries. Residents may use venues in other neighbourhoods, so a future study could compare walking or transit time to the nearest venue.
 
