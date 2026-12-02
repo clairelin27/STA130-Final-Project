@@ -168,16 +168,16 @@ data |> mutate(`Income Group` =
 - For the City of Toronto: looking at location and land purpose is a better way to find neighbourhoods with fewer dining options than income alone.
 
 
-## Question 2: Food Establishment Variety
-## Eric Song
+## Question #2: Food Establishment Variety
 
+```{r q2-data}
 library(tidyverse)
 library(knitr)
 
 # Load dataset
 toronto <- read_csv(file)
 
-# Create socioeconomic groups and new variables
+# Create new variables and groups
 toronto <- toronto |>
   mutate(
     low_income_group = ntile(low_income_pct, 3),
@@ -188,7 +188,6 @@ toronto <- toronto |>
       labels = c("Low", "Medium", "High")
     ),
 
-    # Assumes eating and takeout counts are separate categories
     total_food = num_eating_establishments + num_takeout_food,
 
     takeout_share_pct = if_else(
@@ -197,11 +196,12 @@ toronto <- toronto |>
       NA_real_
     )
   )
-
+```
 
 ## Q2: Visualization 1
-## Eating Establishment Density
+### Eating Establishment Density
 
+```{r q2-plot1}
 ggplot(
   data = toronto,
   aes(
@@ -212,15 +212,16 @@ ggplot(
   geom_boxplot(na.rm = TRUE) +
   labs(
     title = "Eating Establishments Across Low-Income Groups",
-    x = "Percentage of Residents with Low Incomes",
+    x = "Low-Income Group",
     y = "Eating Establishments per km2"
   ) +
   theme_minimal()
-
+```
 
 ## Q2: Visualization 2
-## Takeout Share
+### Takeout Share
 
+```{r q2-plot2}
 ggplot(
   data = toronto,
   aes(
@@ -231,15 +232,16 @@ ggplot(
   geom_boxplot(na.rm = TRUE) +
   labs(
     title = "Takeout Share Across Low-Income Groups",
-    x = "Percentage of Residents with Low Incomes",
-    y = "Takeout Establishments (%)"
+    x = "Low-Income Group",
+    y = "Takeout Share (%)"
   ) +
   theme_minimal()
-
+```
 
 ## Q2: Visualization 3
-## Takeout Establishment Density
+### Takeout Establishment Density
 
+```{r q2-plot3}
 ggplot(
   data = toronto,
   aes(
@@ -250,15 +252,16 @@ ggplot(
   geom_boxplot(na.rm = TRUE) +
   labs(
     title = "Takeout Establishment Density Across Groups",
-    x = "Percentage of Residents with Low Incomes",
+    x = "Low-Income Group",
     y = "Takeout Establishments per km2"
   ) +
   theme_minimal()
-
+```
 
 ## Q2: Visualization 4
-## Sidewalk Cafes
+### Sidewalk Cafés
 
+```{r q2-plot4}
 ggplot(
   data = toronto,
   aes(
@@ -268,15 +271,16 @@ ggplot(
 ) +
   geom_boxplot(na.rm = TRUE) +
   labs(
-    title = "Sidewalk Cafes Across Low-Income Groups",
-    x = "Percentage of Residents with Low Incomes",
-    y = "Number of Sidewalk Cafes"
+    title = "Sidewalk Cafés Across Low-Income Groups",
+    x = "Low-Income Group",
+    y = "Number of Sidewalk Cafés"
   ) +
   theme_minimal()
-
+```
 
 ## Q2: Summary Table
 
+```{r q2-table}
 toronto |>
   group_by(low_income_group) |>
   summarise(
@@ -294,7 +298,7 @@ toronto |>
     `Median takeout share (%)` =
       round(median(takeout_share_pct, na.rm = TRUE), 1),
 
-    `Median sidewalk cafes` =
+    `Median sidewalk cafés` =
       round(median(num_sidewalk_cafes, na.rm = TRUE), 1),
 
     .groups = "drop"
@@ -302,7 +306,7 @@ toronto |>
   kable(
     caption = "Food Establishment Variety Across Low-Income Groups"
   )
-
+```
 
 ## Question #3: How do Toronto parks and food establishments around them differ between lower-income and higher-income neighborhoods? - Layla
 
