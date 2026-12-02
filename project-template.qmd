@@ -510,9 +510,9 @@ caption = "Licensed venues per neighbourhood by income group"
   )
 ```
 
--   Both income groups had a median of one licensed entertainment venue per neighbourhood. The higher-income half averaged 2.24 venues, compared with 2.15 in the lower-income half.
+-   Higher-income neighbourhoods did not typically have more licensed entertainment venues. Both income groups had a median of one licensed entertainment venue per neighbourhood. The averages were similar, higher-income half averaged 2.24 venues, compared with 2.15 in the lower-income half.
 
--   Zero recorded venues were more common in the higher-income half (36 of 79, or 45.6%) than in the lower-income half (28 of 79, or 35.4%). For the City of Toronto, the share of neighbourhoods with zero recorded venues reveals a difference that the similar averages hide.
+-   The bar chart shows that zero recorded venues were more common in the higher-income half (36 of 79, or 45.6%) than in the lower-income half (28 of 79, or 35.4%). For the City of Toronto, the share of neighbourhoods with zero recorded venues reveals a difference that the similar averages hide.
 
 **Q4 Limitations and Future Direction**
 
@@ -538,6 +538,7 @@ caption = "Licensed venues per neighbourhood by income group"
 - Income alone is a weak predictor of neighbourhood entertainment options. Eating and drinking establishment density does not rise with income, parkland shows no consistent pattern with income, and entertainment venues are rare.
 - Location and population density predict establishment density better than income. 19 of the 20 densest neighbourhoods are in Toronto and East York.
 - Neighbourhoods with more low-income residents have more eating and takeout places per km² (9-10 vs. 6), but a similar takeout and sit-down mix.
+- Both neighbourhoods in the lower-income group and higher-income group( median household incomes below $84,500 and those with $84,500 or more) had a median of one licensed entertainment venue. No venues were recorded in 35.4% of the lower income group and 45.6% of the higher-income group. This suggests that income alone gives the City an incomplete picture of where entertainment venues are located.
 
 **Connection to Theme:**
 
