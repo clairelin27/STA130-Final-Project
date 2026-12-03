@@ -47,9 +47,9 @@ data <- read_csv(file) |> mutate(
 
 ## Introduction
 
-**Overall Theme:** How do socioeconomic differences relate to the availability and variety of dining options and leisure activities across Toronto's neighbourhoods?
+**Overall Theme:** How does median household income relate to the availability and variety of dining options and leisure activities across Toronto's neighbourhoods?
 
-**Research Goal:** To see whether wealthier areas have more places to eat, relax, and spaces to spend time than lower income areas.
+**Research Goal:** To determine whether higher-income neighbourhoods offer a greater number and wider range of places to eat and spend leisure time than lower-income neighbourhoods.
 
 **Target Population:** Toronto's 158 neighbourhoods.
 
