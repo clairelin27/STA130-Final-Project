@@ -1,6 +1,6 @@
 ---
 title: "Wealth on Dining and Entertainment Options in Toronto"
-author: "Claire Lin, Eric Song, Layla Tait, Mana Gholizadeh | Team 115-B"
+author: "Claire L., Eric S., Layla T., Mana G. | Team 115-B"
 date: today
 format:
   beamer:
@@ -371,7 +371,7 @@ p_eat_log <- ggplot(data, aes(x = income_label, y = eating_establishments_per_km
   geom_boxplot(alpha = 0.5) +
   scale_y_log10() +
   labs(
-    title = "Eating Establishments by Income (log scale)",
+    title = "Eating Locations by Income",
     x = "Median Household Income Group",
     y = "log(Eating Establishments per km^2)"
   ) +
@@ -381,7 +381,7 @@ p_take_log <- ggplot(data, aes(x = income_label, y = takeout_food_per_km2)) + # 
   geom_boxplot(alpha = 0.5) +
   scale_y_log10() +
   labs(
-    title = "Take-Out Food by Income (log scale)",
+    title = "Take-Out Food by Income",
     x = "Median Household Income Group",
     y = "log(Take-Out Food per km^2)"
   ) +
@@ -621,6 +621,8 @@ caption = "Licensed venues per neighbourhood by income group"
 - The higher-income half had both the highest venue count (27) and more neighbourhoods with no recorded venue. That spread helps explain why the two groups can have similar averages while looking different on the ground.
 
 - We counted licensed venues within neighbourhood boundaries. Residents may use venues in other neighbourhoods, so a future study could compare walking or transit time to the nearest venue.
+
+## Insights
 
 ## Limitations and Future Applications
 
