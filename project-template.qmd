@@ -187,27 +187,6 @@ toronto <- toronto |>
 
 ## Q2: Visualization 1
 
-### Eating Establishment Density
-
-```{r q2-plot1}
-ggplot(
-  data = toronto,
-  aes(
-    x = low_income_group,
-    y = eating_establishments_per_km2
-  )
-) +
-  geom_boxplot(na.rm = TRUE) +
-  labs(
-    title = "Eating Establishments Across Low-Income Groups",
-    x = "Low-Income Group",
-    y = "Eating Establishments per km2"
-  ) +
-  theme_minimal()
-```
-
-## Q2: Visualization 2
-
 ### Takeout Share
 
 ```{r q2-plot2}
@@ -223,48 +202,6 @@ ggplot(
     title = "Takeout Share Across Low-Income Groups",
     x = "Low-Income Group",
     y = "Takeout Share (%)"
-  ) +
-  theme_minimal()
-```
-
-## Q2: Visualization 3
-
-### Takeout Establishment Density
-
-```{r q2-plot3}
-ggplot(
-  data = toronto,
-  aes(
-    x = low_income_group,
-    y = takeout_food_per_km2
-  )
-) +
-  geom_boxplot(na.rm = TRUE) +
-  labs(
-    title = "Takeout Establishment Density Across Groups",
-    x = "Low-Income Group",
-    y = "Takeout Establishments per km2"
-  ) +
-  theme_minimal()
-```
-
-## Q2: Visualization 4
-
-### Sidewalk Cafés
-
-```{r q2-plot4}
-ggplot(
-  data = toronto,
-  aes(
-    x = low_income_group,
-    y = num_sidewalk_cafes
-  )
-) +
-  geom_boxplot(na.rm = TRUE) +
-  labs(
-    title = "Sidewalk Cafés Across Low-Income Groups",
-    x = "Low-Income Group",
-    y = "Number of Sidewalk Cafés"
   ) +
   theme_minimal()
 ```
