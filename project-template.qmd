@@ -89,6 +89,9 @@ Understanding these variables may help the residents and city of Toronto:
 ## Q1: Visualization 1
 
 ```{r q1-plot1, out.height = "65%", fig.align = "center", fig.cap = "Eating and drinking establishments per km² by income group (log scale). Lines show medians."}
+#| fig-width: 8
+#| fig-height: 3.6
+#| out-width: "80%"
 data |> mutate(
   income_group = factor(income_group, 
       labels = c('Q1 (lowest)', 'Q2', 'Q3', 'Q4 (highest)'))) |>
@@ -103,7 +106,9 @@ data |> mutate(
 ## Q1: Visualization 2
 
 ```{r q1-plot2,out.height = "65%", fig.align = "center", fig.cap = "Eating and drinking establishments per km² by median household income, coloured by region (log scale)."}
-#Your plot code here 
+#| fig-width: 8
+#| fig-height: 3.6
+#| out-width: "80%"
 data |> ggplot(aes(x = median_household_income, 
                    y = eating_establishments_per_km2,
                    colour = toronto_region)) +
@@ -140,7 +145,7 @@ plot_grid(plot1, plot2)
 ## Q1: Summary Table
 
 ```{r q1-table}
-#Your summary table here
+
 data |> mutate(`Income Group` = 
                  factor(income_group,
                        labels = c("Q1 (lowest)", "Q2", "Q3", "Q4 (highest)"))) |> 
@@ -155,7 +160,36 @@ data |> mutate(`Income Group` =
   kable(caption = "Eating and Drinking Establishments per $km^2$ by Income Group")
 ```
 
-## Question #2: Food Establishment Variety
+## Question #2: Food Establishment Variety - Eric Song
+
+How does the variety of food options differ across Toronto's 158 neighbourhoods with different shares of low-income residents?
+
+Understanding these variables may help the residents and city of Toronto:
+
+- Identify differences in variety: shows whether some neighbourhoods have a narrower mix of food options
+
+- Guide city planning: helps the city see where certain types of food businesses may be lacking
+
+- Connection to theme: tests whether the variety of dining options differs with neighbourhood income
+
+## Q2: Variables & Approach
+
+**Variables used:**
+
+- Outcome Variables: Eating Establishments (per km²), Takeout Establishments (per km²), Number of Sidewalk Cafés
+- Explanatory Variable: Percentage of Low-Income Residents
+
+**New variables/groups defined:**
+
+- Low-Income Group: neighbourhoods split into thirds by percentage of low-income residents
+
+  - Low: smallest share of low-income residents
+
+  - Medium: middle share
+
+  - High: largest share
+
+- Takeout Share (%): takeout as a percentage of food establishments
 
 ```{r q2-data}
 library(tidyverse)
@@ -185,11 +219,10 @@ toronto <- toronto |>
   )
 ```
 
-## Q2: Visualization 1
-
-### Takeout Share
+## Q2: Visualization 1 - Takeout Share
 
 ```{r q2-plot2}
+#| fig-height: 3.5
 ggplot(
   data = toronto,
   aes(
@@ -210,7 +243,7 @@ ggplot(
 
 ```{r q2-table}
 toronto |>
-  group_by(low_income_group) |>
+  group_by('Income' = low_income_group) |>
   summarise(
     Neighbourhoods = n(),
 
@@ -236,7 +269,9 @@ toronto |>
   )
 ```
 
-## Question #3: How do Toronto parks and food establishments around them differ between lower-income and higher-income neighborhoods? - Layla
+## Question #3: Income and Park Availability - Layla
+
+How do Toronto parks differ between lower-income and higher-income neighborhoods?
 
 Understandings these variables may help the residents and city of Toronto:
 
@@ -376,7 +411,9 @@ summary_data |>
   )
 ```
 
-## Question #4: Mana Gholizadeh - How does median household income relate to the number of licensed entertainment venues across Toronto's 158 neighbourhoods?
+## Question #4: Entertainment Across Toronto Neighbourhoods - Mana Gholizadeh
+
+How does median household income relate to the number of licensed entertainment venues across Toronto's 158 neighbourhoods?
 
 - Our group studies how neighbourhood socioeconomic conditions relate to dining and leisure options across Toronto. This question focuses on licensed entertainment venues.
 
@@ -459,13 +496,10 @@ caption = "Licensed venues per neighbourhood by income group"
 
 ## Insights
 
-- Q1 - Dining:
-
-- Q2 - Variety:
-
-- Q3 - Parks & Dining:
-
-- Q4 - Entertainment:
+- Q1 (Dining): Higher income does not correlate with more dining options. The highest income group has the lowest median density (6.0 per $km^2$). Location and population density matter more, with 19 of the 20 densest neighbourhoods in Toronto and East York.
+- Q2 (Variety): Areas with more low-income residents have more eating (9.4 vs. 6.3) and takeout places (10.1 vs 6.0) per $km^2$, and a slightly higher takeout share (48.7% vs. 44.0%)
+- Q3 (Parks): The lowest and highest income groups have similar median parkland (9.7% vs. 9.3%), while middle groups have less (5.8% and 6.7%). The City should not rely on income alone to find park gaps.
+- Q4 (Entertainment): Both income halves have a median of one venue, but more higher-income neighbourhoods have none (45.6% vs. 35.4%).
 
 ## Limitations and Future Applications
 
