@@ -155,18 +155,6 @@ data |> mutate(`Income Group` =
   kable(caption = "Eating and Drinking Establishments per $km^2$ by Income Group")
 ```
 
-## Insights for Q1
-
-- Higher income does not mean more eating and drinking establishments. Q4 (highest income) has the lowest median density (6.0 per $km^2$) and Q3 has the highest at 10.2 (Figure 1, Table 1)
-
-- Averages are misleading because Q1's mean (43.6) is above its median (8.8) because of a few dense downtown neighbourhoods, so comparing medians is the better option.
-
-- Location matters. 19 of the 20 densest neighbourhoods are in Toronto and East York and other regions stay low at every income level (Figure 2).
-
-- Population density is the strongest correlation to establishment density. It explains about half of the variation in establishment density (Figure 3).
-
-- For the City of Toronto: looking at location and land purpose is a better way to find neighbourhoods with fewer dining options than income alone.
-
 ## Question #2: Food Establishment Variety
 
 ```{r q2-data}
@@ -451,16 +439,6 @@ summary_data |>
   )
 ```
 
-**Insights for Q#3:**
-
-- Q1 (lowest income) has the highest median parkland share (9.7%), followed closely by Q4 (9.3%), while middle-income groups dip (5.8% in Q2: 6.7% in Q3) though Q4 still has the largest median park size (0.31 km^2^ vs. 0.26 km^2^ in Q1). (Table 1)
-
-- Although Q1 and Q4 have similar parkland shares, Q1 has much higher median eating and takeout density (8.8 and 10.1 per km^2^) than Q4 (6.0 and 5.2 per km^2^) (Visualization 2).
-
-- Parkland ranges from near 0% to over 40% across all Income groups, while Toronto and East York consistently has the highest food density (Visualization 3).
-
-- Looking at park size and local food options together rather than income or parkland percentage alone better targets lower-income areas that need park upgrades and healthier food access.
-
 ## Question #4: Mana Gholizadeh - How does median household income relate to the number of licensed entertainment venues across Toronto's 158 neighbourhoods?
 
 - Our group studies how neighbourhood socioeconomic conditions relate to dining and leisure options across Toronto. This question focuses on licensed entertainment venues.
@@ -541,14 +519,6 @@ caption = "Licensed venues per neighbourhood by income group"
 - Both income groups had a median of one licensed entertainment venue per neighbourhood. The averages were similar, at 2.24 venues per neighbourhood in the higher-income half and 2.15 in the lower-income half.
 
 - The bar chart shows that zero recorded venues were more common in the higher-income half (36 of 79, or 45.6%) than in the lower-income half (28 of 79, or 35.4%). For Toronto, the share of neighbourhoods with zero recorded venues reveals a difference that the similar averages hide.
-
-## Q4 Insights, Limitations and Future Direction
-
-- The two neighbourhods with the most licensed entertainment venues had median household incomes of \$90,000 and \$92,000. Both were well below the highest neighbourhood income in the dataset.
-
-- The higher-income half had both the highest venue count (27) and more neighbourhoods with no recorded venue. That spread helps explain why the two groups can have similar averages while looking different on the ground.
-
-- We counted licensed venues within neighbourhood boundaries. Residents may use venues in other neighbourhoods, so a future study could compare walking or transit time to the nearest venue.
 
 ## Insights
 
