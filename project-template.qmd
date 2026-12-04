@@ -89,35 +89,15 @@ Understanding these variables may help the residents and city of Toronto:
 ## Q1: Visualization 1
 
 ```{r q1-plot1, out.height = "65%", fig.align = "center", fig.cap = "Eating and drinking establishments per km² by income group (log scale). Lines show medians."}
-#| label: q1-plot1
-#| fig-width: 9
-#| fig-height: 4.5
-#| out-width: "95%"
-#| fig-align: center
-#| fig-cap: "Eating and drinking establishments per km² by income group (log scale). Lines show medians."
-
-data |> 
-  mutate(
-    income_group = factor(
-      income_group, 
-      labels = c('Q1 (lowest)', 'Q2', 'Q3', 'Q4 (highest)')
-    )
-  ) |>
-  ggplot(aes(x = income_group, y = eating_establishments_per_km2)) + 
-  geom_boxplot(alpha = 0.6, outlier.alpha = 0.5) + 
-  scale_y_log10() +
-  labs(
-    title = "Eating Establishments by Household Income",
-    x = "Median Household Income Group", 
-    y = "Eating Establishments per km²"
-  ) + 
-  theme_minimal(base_size = 13) + 
-  theme(
-    plot.title = element_text(hjust = 0.5, face = "bold", size = 15),
-    axis.title = element_text(face = "bold"),
-    axis.text = element_text(color = "black"),
-    panel.grid.minor = element_blank()
-  )
+data |> mutate(
+  income_group = factor(income_group, 
+                        labels = c('Q1 (lowest)', 'Q2', 'Q3', 'Q4 (highest)'))) |>
+  ggplot(aes(x = income_group, 
+             y= eating_establishments_per_km2)) + 
+  geom_boxplot(alpha = 0.5) + scale_y_log10() +
+  labs(title = "Eating Establishments by Household Income",
+       x = "Median Household Income Group", 
+       y = "Eating Establishments per km²") + theme(plot.title = element_text(hjust = 0.5))
 ```
 
 ## Q1: Visualization 2
